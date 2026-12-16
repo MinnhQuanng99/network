@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ Quy hoạch Hạ tầng Mạng · Hiện trạng · Quy hoạch mới · Ưu điểm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-rule-strong: rgba(45,49,66,0.22);
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --color-link-tint:   rgba(46,90,168,0.08);
+      --font-sans:   'Geist', system-ui, -apple-system, sans-serif;
+      --font-serif:  'Noto Serif', 'Instrument Serif', Georgia, serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 2.25rem 2rem 3rem;
+      color: var(--color-ink);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    /* ── Top Page Header ───────────────────────────────────────────── */
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .header-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.4vw + 1rem, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      color: var(--color-ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 82ch;
+    }
+
+    /* ── Pure-CSS + JS Interactive 3-Block Switcher ────────────────── */
+    .tab-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.875rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 880px) {
+      .nav-blocks {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nav-block {
+      display: block;
+      background: #ffffff;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: 6px;
+      padding: 1.05rem 1.2rem;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-block:hover {
+      border-color: var(--color-muted);
+      background: #fafafa;
+    }
+
+    .nav-block-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .nav-block-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-soft);
+    }
+
+    .nav-block-pill {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.46rem;
+      border-radius: 3px;
+      border: 1px solid var(--color-rule);
+      color: var(--color-soft);
+      background: var(--color-paper);
+    }
+
+    .nav-block-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: 0.28rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-block-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-rule-strong);
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-block-desc {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--color-muted);
+    }
+
+    /* Active state per selected radio */
+    #tab-asis:checked ~ .nav-blocks label[for="tab-asis"],
+    #tab-tobe:checked ~ .nav-blocks label[for="tab-tobe"],
+    #tab-pros:checked ~ .nav-blocks label[for="tab-pros"] {
+      border-color: var(--color-accent);
+      border-width: 1.5px;
+      background: #ffffff;
+      padding: calc(1.05rem - 0.5px) calc(1.2rem - 0.5px);
+    }
+
+    #tab-asis:checked ~ .nav-blocks label[for="tab-asis"] .nav-block-dot,
+    #tab-tobe:checked ~ .nav-blocks label[for="tab-tobe"] .nav-block-dot,
+    #tab-pros:checked ~ .nav-blocks label[for="tab-pros"] .nav-block-dot {
+      background: var(--color-accent);
+    }
+
+    #tab-asis:checked ~ .nav-blocks label[for="tab-asis"] .nav-block-eyebrow,
+    #tab-tobe:checked ~ .nav-blocks label[for="tab-tobe"] .nav-block-eyebrow,
+    #tab-pros:checked ~ .nav-blocks label[for="tab-pros"] .nav-block-eyebrow {
+      color: var(--color-accent);
+    }
+
+    #tab-asis:checked ~ .nav-blocks label[for="tab-asis"] .nav-block-pill,
+    #tab-tobe:checked ~ .nav-blocks label[for="tab-tobe"] .nav-block-pill,
+    #tab-pros:checked ~ .nav-blocks label[for="tab-pros"] .nav-block-pill {
+      background: var(--color-accent-tint);
+      border-color: rgba(191,69,32,0.35);
+      color: var(--color-accent);
+    }
+
+    .tab-radio:focus-visible ~ .nav-blocks {
+      outline: 2px solid var(--color-link);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    /* Panels visibility */
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.16s ease-out;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #tab-asis:checked ~ .panels #panel-asis { display: block; }
+    #tab-tobe:checked ~ .panels #panel-tobe { display: block; }
+    #tab-pros:checked ~ .panels #panel-pros { display: block; }
+
+    /* ── Panel Section Banner ──────────────────────────────────────── */
+    .panel-intro {
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--color-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-intro h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--color-ink);
+    }
+
+    .panel-intro p {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      max-width: 78ch;
+      margin-top: 0.25rem;
+      line-height: 1.5;
+    }
+
+    .panel-tag {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      background: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    /* ── Diagram Container & SVG ───────────────────────────────────── */
+    .diagram-container {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    svg.schematic-svg {
+      width: 100%;
+      min-width: 1280px;
+      display: block;
+    }
+
+    /* ── Note / Info Cards ─────────────────────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr 0.92fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .cards-2x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 920px) {
+      .cards, .cards-2x3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+
+    .card.accent-border {
+      border-color: rgba(191,69,32,0.45);
+      background: #ffffff;
+    }
+
+    .card .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-soft);
+      margin-bottom: 0.45rem;
+    }
+
+    .card .eyebrow.coral-text {
+      color: var(--color-accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+
+    .card-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .card-dot.ink   { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.link  { background: var(--color-link); }
+
+    .card h3 {
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--color-muted);
+      font-size: 0.8125rem;
+      line-height: 1.58;
+    }
+
+    .card li {
+      margin-bottom: 0.42rem;
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: rgba(45,49,66,0.28);
+      font-size: 0.75rem;
+    }
+
+    .card p {
+      color: var(--color-muted);
+      font-size: 0.82rem;
+      line-height: 1.58;
+    }
+
+    .card strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    .card code, .data-table code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(45,49,66,0.06);
+      color: var(--color-ink);
+      padding: 0.1rem 0.32rem;
+      border-radius: 3px;
+    }
+
+    /* ── Panel 3: KPI Metrics, Security Block & Comparison Tables ──── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.875rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 920px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--color-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value.accent { color: var(--color-accent); }
+    .kpi-value.link   { color: var(--color-link); }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      line-height: 1.4;
+    }
+
+    .security-section {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      border: 1px solid rgba(191,69,32,0.40);
+      border-radius: 6px;
+      padding: 1.35rem;
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 920px) {
+      .security-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .security-item {
+      background: var(--color-paper);
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .security-item h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .security-item p {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 980px) {
+      .tables-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-card {
+      background: #ffffff;
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-soft);
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--color-rule-strong);
+      background: var(--color-paper);
+    }
+
+    .data-table td {
+      padding: 0.58rem 0.65rem;
+      border-bottom: 1px solid rgba(45,49,66,0.07);
+      color: var(--color-muted);
+      line-height: 1.45;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      color: var(--color-ink);
+    }
+
+    .badge-keep {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-link);
+      background: var(--color-link-tint);
+      border: 1px solid rgba(46,90,168,0.28);
+      padding: 0.12rem 0.42rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .badge-cut {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-accent);
+      background: var(--color-accent-tint);
+      border: 1px solid rgba(191,69,32,0.28);
+      padding: 0.12rem 0.42rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: var(--color-soft);
+    }
+
+    /* ── Footer ────────────────────────────────────────────────────── */
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media print {
+      body { padding: 1rem; }
+      .nav-blocks { display: none; }
+      .tab-panel { display: block !important; page-break-after: always; margin-bottom: 2rem; }
+      .tab-panel:last-child { page-break-after: auto; }
+      .diagram-container { overflow-x: visible; }
+      svg.schematic-svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <p class="header-eyebrow">HỒ SƠ QUY HOẠCH HẠ TẦNG MẠNG VĂN PHÒNG · TẦNG 1 · 3 · 4 · 5 · 8</p>
+      <h1>Hiện trạng, Quy hoạch Tập trung &amp; Đánh giá Hiệu quả</h1>
+      <p class="subtitle">Bấm chọn 1 trong 3 khối dưới đây để xem chi tiết từng phần: <strong>(01)</strong> Sơ đồ mạng hiện tại, <strong>(02)</strong> Sơ đồ quy hoạch mới với MikroTik CCR2004-16G-2S+, và <strong>(03)</strong> Phân tích ưu điểm, bảo mật Web nội bộ &amp; tối ưu chi phí.</p>
+    </header>
+
+    <!-- Hidden Radio Inputs (Works with or without JS) -->
+    <input type="radio" name="network-tab" id="tab-asis" class="tab-radio" checked>
+    <input type="radio" name="network-tab" id="tab-tobe" class="tab-radio">
+    <input type="radio" name="network-tab" id="tab-pros" class="tab-radio">
+
+    <!-- 3 Clickable Selector Blocks -->
+    <nav class="nav-blocks" aria-label="Chọn nội dung hồ sơ quy hoạch mạng">
+      <label for="tab-asis" class="nav-block" data-hash="#hien-tai">
+        <div class="nav-block-top">
+          <span class="nav-block-eyebrow">BLOCK 01 · AS-IS</span>
+          <span class="nav-block-pill">HIỆN TRẠNG</span>
+        </div>
+        <div class="nav-block-title">
+          <span class="nav-block-dot"></span>
+          <span>Sơ đồ mạng hiện tại</span>
+        </div>
+        <p class="nav-block-desc">4× DrayTek 300B rời rạc · 4 đường mạng · Đấu nối tiếp 4 cấp Switch qua Trần WC T4 &amp; Tầng hầm.</p>
+      </label>
+
+      <label for="tab-tobe" class="nav-block" data-hash="#quy-hoach-moi">
+        <div class="nav-block-top">
+          <span class="nav-block-eyebrow">BLOCK 02 · TO-BE</span>
+          <span class="nav-block-pill">QUY HOẠCH MỚI</span>
+        </div>
+        <div class="nav-block-title">
+          <span class="nav-block-dot"></span>
+          <span>Sơ đồ mạng quy hoạch mới</span>
+        </div>
+        <p class="nav-block-desc">MikroTik CCR2004 · 3 WAN độc lập · Đồng bộ T4 về SW 4 ngoài WC · Bỏ 4 Switch trung gian thừa.</p>
+      </label>
+
+      <label for="tab-pros" class="nav-block" data-hash="#uu-diem">
+        <div class="nav-block-top">
+          <span class="nav-block-eyebrow">BLOCK 03 · HIỆU QUẢ</span>
+          <span class="nav-block-pill">ĐÁNH GIÁ &amp; CHI PHÍ</span>
+        </div>
+        <div class="nav-block-title">
+          <span class="nav-block-dot"></span>
+          <span>Ưu điểm, Bảo mật &amp; Ngân sách</span>
+        </div>
+        <p class="nav-block-desc">6 ưu điểm cốt lõi · Giải pháp chặn Khách T1+8 vào Web nội bộ · Bảng so sánh &amp; dự toán tối ưu.</p>
+      </label>
+    </nav>
+
+    <!-- =====================================================================
+         TAB PANELS CONTAINER
+         ===================================================================== -->
+    <main class="panels">
+
+      <!-- ───────────────────────────────────────────────────────────────────
+           PANEL 01: SƠ ĐỒ MẠNG HIỆN TẠI (AS-IS)
+           ─────────────────────────────────────────────────────────────────── -->
+      <section id="panel-asis" class="tab-panel" aria-label="Sơ đồ mạng hiện tại">
+        <div class="panel-intro">
+          <div>
+            <h2>01. Sơ đồ hiện trạng hạ tầng mạng văn phòng (As-Is)</h2>
+            <p>Luồng đi thực tế từ Phòng Server Tầng 4 qua cụm Switch trung gian tại lỗ thăm trần ngoài WC Tầng 4 và Tầng hầm trước khi cấp mạng cho các tầng 1, 3, 4, 5, 8.</p>
+          </div>
+          <span class="panel-tag">4 ROUTER RỜI RẠC · 7 SW TRUNG GIAN</span>
+        </div>
+
+        <div class="diagram-container">
+          <svg class="schematic-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="current-net-title current-net-desc">
+            <title id="current-net-title">Sơ đồ hiện trạng hạ tầng mạng văn phòng</title>
+            <desc id="current-net-desc">Sơ đồ kiến trúc mạng hiện tại từ tủ rack phòng server tầng 4 đi qua lỗ thăm trần ngoài nhà vệ sinh tầng 4 và tầng hầm tới switch và thiết bị wifi, ổ cắm LAN tại các tầng 1, 3, 4, 5, 8.</desc>
+
+            <defs>
+              <pattern id="asis-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+              </pattern>
+
+              <marker id="asis-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+              </marker>
+
+              <marker id="asis-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+              </marker>
+
+              <marker id="asis-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+              </marker>
+            </defs>
+
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <rect width="100%" height="100%" fill="url(#asis-dots)" opacity="0.55"/>
+
+            <!-- Zones -->
+            <rect x="40" y="44" width="336" height="584" rx="8"
+                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+            <rect x="56" y="52" width="168" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="140" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">01 · SERVER T4 (TỦ RACK)</text>
+
+            <rect x="468" y="148" width="176" height="480" rx="8"
+                  fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+            <rect x="480" y="156" width="152" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="556" y="165" fill="#bf4520" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">02 · TRẦN NGOÀI WC T4</text>
+
+            <rect x="684" y="252" width="176" height="376" rx="8"
+                  fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+            <rect x="720" y="260" width="104" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="772" y="269" fill="#bf4520" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">03 · TẦNG HẦM</text>
+
+            <rect x="900" y="44" width="340" height="584" rx="8"
+                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+            <rect x="972" y="52" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="1070" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">04 · SWITCH &amp; PHÒNG CÁC TẦNG</text>
+
+            <!-- Arrows -->
+            <line x1="124" y1="272" x2="124" y2="336" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="192" y1="400" x2="232" y2="400" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+
+            <line x1="360" y1="108" x2="1076" y2="108" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="360" y1="212" x2="484" y2="212" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="628" y1="212" x2="1076" y2="212" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <line x1="360" y1="316" x2="484" y2="316" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="628" y1="316" x2="700" y2="316" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="844" y1="316" x2="916" y2="316" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="1044" y1="316" x2="1076" y2="316" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <line x1="360" y1="412" x2="484" y2="412" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="628" y1="412" x2="700" y2="412" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="844" y1="412" x2="916" y2="412" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="1044" y1="412" x2="1076" y2="412" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <line x1="360" y1="540" x2="484" y2="540" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <line x1="628" y1="540" x2="700" y2="540" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <path d="M 844,528 H 872 Q 880,528 880,520 V 504 Q 880,496 888,496 H 916"
+                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="1044" y1="496" x2="1076" y2="496" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <path d="M 844,552 H 872 Q 880,552 880,560 V 572 Q 880,580 888,580 H 916"
+                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <line x1="1044" y1="580" x2="1076" y2="580" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+
+            <!-- Arrow Labels -->
+            <rect x="132" y="298" width="48" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="156" y="307" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">4 WAN</text>
+
+            <rect x="384" y="88" width="76" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="422" y="97" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VNPT T4 · AP</text>
+
+            <rect x="384" y="192" width="76" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="422" y="201" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VNPT T4 · LAN</text>
+
+            <rect x="388" y="296" width="64" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="420" y="305" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FPT · T5</text>
+
+            <rect x="388" y="392" width="64" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="420" y="401" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">CMC · T3</text>
+
+            <rect x="384" y="520" width="72" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="420" y="529" fill="#2e5aa8" font-size="8"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FPT · T1+8</text>
+
+            <rect x="716" y="88" width="112" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="772" y="97" fill="#2e5aa8" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.06em">ĐI THẲNG NỘI T4</text>
+
+            <rect x="720" y="192" width="104" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="772" y="201" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.06em">KHÔNG QUA HẦM</text>
+
+            <!-- Nodes: Zone 1 -->
+            <rect x="56" y="188" width="136" height="84" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="188" width="136" height="84" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+            <rect x="64" y="196" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.45)" stroke-width="0.8"/>
+            <text x="78" y="205" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ISP</text>
+            <text x="124" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">4 Converter</text>
+            <text x="124" y="250" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Quang nhà mạng</text>
+
+            <rect x="56" y="336" width="136" height="128" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="336" width="136" height="128" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="64" y="344" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+            <text x="80" y="353" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RTR</text>
+            <text x="124" y="376" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">DrayTek 300B</text>
+            <text x="124" y="396" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">VNPT T4 · FPT T5</text>
+            <text x="124" y="412" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">CMC T3 · FPT T1+8</text>
+            <text x="124" y="434" fill="#5a6580" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle">4 đường Internet</text>
+
+            <rect x="232" y="80" width="128" height="528" rx="6" fill="#f5f5f5"/>
+            <rect x="232" y="80" width="128" height="528" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="240" y="88" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+            <text x="258" y="97" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RACK</text>
+            <text x="352" y="596" fill="rgba(45,49,66,0.06)" font-size="36" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">T4</text>
+            <text x="296" y="332" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tủ Rack T4</text>
+            <text x="296" y="350" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng Server T4</text>
+
+            <!-- Nodes: Zone 2 -->
+            <rect x="484" y="184" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="484" y="184" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="492" y="190" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="504" y="199" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="556" y="213" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 4</text>
+            <text x="556" y="229" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Trần WC · Tuyến T4</text>
+
+            <rect x="484" y="288" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="484" y="288" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="492" y="294" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="504" y="303" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="556" y="317" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 5A</text>
+            <text x="556" y="333" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Trần WC · Tuyến T5</text>
+
+            <rect x="484" y="384" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="484" y="384" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="492" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="504" y="399" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="556" y="413" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 3A</text>
+            <text x="556" y="429" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Trần WC · Tuyến T3</text>
+
+            <rect x="484" y="512" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="484" y="512" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="492" y="518" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="504" y="527" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="556" y="541" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 1A</text>
+            <text x="556" y="557" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Trần WC · T1 &amp; T8</text>
+
+            <!-- Nodes: Zone 3 -->
+            <rect x="700" y="288" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="700" y="288" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="708" y="294" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="720" y="303" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="772" y="317" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 5B</text>
+            <text x="772" y="333" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Tuyến T5</text>
+
+            <rect x="700" y="384" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="700" y="384" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="708" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="720" y="399" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="772" y="413" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 3B</text>
+            <text x="772" y="429" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Tuyến T3</text>
+
+            <rect x="700" y="512" width="144" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="700" y="512" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="708" y="518" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="720" y="527" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="772" y="541" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 1B</text>
+            <text x="772" y="557" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Tách T1/T8</text>
+
+            <!-- Nodes: Zone 4 -->
+            <rect x="1076" y="80" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="80" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="86" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="95" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T4</text>
+            <text x="1150" y="109" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi Tầng 4</text>
+            <text x="1150" y="125" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng làm việc T4</text>
+
+            <rect x="1076" y="184" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="184" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="190" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="199" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T4</text>
+            <text x="1150" y="213" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ổ cắm LAN T4</text>
+            <text x="1150" y="229" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng làm việc T4</text>
+
+            <rect x="916" y="288" width="128" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="916" y="288" width="128" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="924" y="294" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="936" y="303" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="980" y="317" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 5</text>
+            <text x="980" y="333" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T5</text>
+
+            <rect x="1076" y="288" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="288" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="294" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="303" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T5</text>
+            <text x="1150" y="317" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN T5</text>
+            <text x="1150" y="333" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng làm việc T5</text>
+
+            <rect x="916" y="384" width="128" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="916" y="384" width="128" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="924" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="936" y="399" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="980" y="413" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 3</text>
+            <text x="980" y="429" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T3</text>
+
+            <rect x="1076" y="384" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="384" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="399" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T3</text>
+            <text x="1150" y="413" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN T3</text>
+            <text x="1150" y="429" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng làm việc T3</text>
+
+            <rect x="916" y="468" width="128" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="916" y="468" width="128" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="924" y="474" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="936" y="483" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="980" y="497" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 1</text>
+            <text x="980" y="513" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T1</text>
+
+            <rect x="1076" y="468" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="468" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="474" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="483" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T1</text>
+            <text x="1150" y="497" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN T1</text>
+            <text x="1150" y="513" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng họp · Lễ tân</text>
+
+            <rect x="916" y="552" width="128" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="916" y="552" width="128" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="924" y="558" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="936" y="567" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="980" y="581" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 8</text>
+            <text x="980" y="597" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T8</text>
+
+            <rect x="1076" y="552" width="148" height="56" rx="6" fill="#f5f5f5"/>
+            <rect x="1076" y="552" width="148" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1084" y="558" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1096" y="567" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T8</text>
+            <text x="1150" y="581" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Tầng 8</text>
+            <text x="1150" y="597" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phát sóng Tầng 8</text>
+
+            <!-- Legend -->
+            <line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <text x="40" y="684" fill="#4f5d75" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" letter-spacing="0.12em">CHÚ GIẢI</text>
+
+            <rect x="128" y="675" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+            <text x="152" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Converter / Router WAN</text>
+
+            <rect x="308" y="675" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <text x="332" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Switch chia mạng (SW)</text>
+
+            <rect x="488" y="675" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <text x="512" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Điểm cuối (UniFi / Ổ cắm LAN)</text>
+
+            <rect x="700" y="675" width="16" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="724" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Vùng trung gian bất hợp lý (Trần WC / Hầm)</text>
+
+            <line x1="976" y1="681" x2="1004" y2="681" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#asis-arrow-link)"/>
+            <text x="1012" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Luồng gốc từ Rack T4</text>
+
+            <line x1="1144" y1="681" x2="1172" y2="681" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#asis-arrow)"/>
+            <text x="1180" y="684" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif">Nối tiếp tầng</text>
+          </svg>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <p class="eyebrow">GHI CHÚ 01 · ĐIỂM NGHẼN HIỆN TẠI</p>
+            <div class="card-header">
+              <span class="card-dot coral"></span>
+              <h3>Đấu nối tiếp 4 cấp Switch qua Trần WC &amp; Hầm</h3>
+            </div>
+            <ul>
+              <li><strong>Đường đi lòng vòng:</strong> Các tầng 1, 3, 5, 8 xuất phát từ Rack T4 → ra trần ngoài WC T4 (<code>SW 5A, 3A, 1A</code>) → vòng xuống Tầng hầm (<code>SW 5B, 3B, 1B</code>) rồi mới ngược lên tầng đích.</li>
+              <li><strong>Rủi ro treo mạng dây chuyền:</strong> Đặt 7 Switch trung gian tại lỗ thăm trần WC (nóng, ẩm, khó thao tác) và tầng hầm khiến chỉ 1 Switch treo nguồn hoặc lỏng hạt mạng là mất mạng cả tầng.</li>
+              <li><strong>4 mạng rời rạc không dự phòng:</strong> Đứt 1 đường mạng nhà mạng nào là toàn bộ tầng đang gắn vào đường đó mất Internet hoàn toàn.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">GHI CHÚ 02 · CHI TIẾT 4 LUỒNG ĐƯỜNG TRUYỀN</p>
+            <div class="card-header">
+              <span class="card-dot link"></span>
+              <h3>Phân tách 4 đường Internet tại Tủ Rack T4</h3>
+            </div>
+            <ul>
+              <li><strong>Tầng 4 (VNPT 880k · IP tĩnh):</strong> <code>UniFi T4</code> đi thẳng từ <strong>SW Tủ Rack T4</strong>; <strong>Ổ cắm LAN T4</strong> qua <code>SW 4</code> ở trần WC T4 (bị tách làm 2 nhánh lẻ).</li>
+              <li><strong>Tầng 5 (FPT 880k · IP tĩnh) &amp; Tầng 3 (CMC &gt;1tr · IP tĩnh):</strong> Mỗi tầng đi riêng 1 chuỗi 4 Switch nối tiếp độc lập (<code>Rack T4 -> 5A -> 5B -> SW T5</code> và <code>Rack T4 -> 3A -> 3B -> SW T3</code>).</li>
+              <li><strong>Tầng 1 + 8 (FPT 520k · IP động):</strong> Chạy chung từ Rack T4 xuống tới <code>SW 1B</code> (Tầng hầm), sau đó rẽ nhánh lên <strong>SW Tầng 1</strong> và <strong>SW Tầng 8</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">GHI CHÚ 03 · CƠ SỞ ĐỂ TỐI ƯU</p>
+            <div class="card-header">
+              <span class="card-dot ink"></span>
+              <h3>Điểm thuận lợi lớn tại Phòng Server T4</h3>
+            </div>
+            <ul>
+              <li><strong>Không tốn phí hàn/dời quang:</strong> Cả 4 Converter nhà mạng đã nằm sẵn trong <strong>Tủ Rack Tầng 4</strong> — có thể cắt bỏ toàn bộ mục <em>hàn quang, dây nhảy quang &amp; cáp SFP+ AOC</em> trong báo giá.</li>
+              <li><strong>Ràng buộc thực địa cần tôn trọng:</strong> Đầu chờ LAN âm tường T4 chụm tại trần ngoài WC T4 (cần giữ <strong>SW 4</strong>) và cáp trục lên T1, T3, T5, T8 xuất phát từ hầm (cần giữ <code>SW 5B, 3B, 1B</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────────────────────────────────────────────
+           PANEL 02: SƠ ĐỒ QUY HOẠCH MỚI (TO-BE)
+           ─────────────────────────────────────────────────────────────────── -->
+      <section id="panel-tobe" class="tab-panel" aria-label="Sơ đồ mạng quy hoạch mới">
+        <div class="panel-intro">
+          <div>
+            <h2>02. Sơ đồ quy hoạch hạ tầng mạng tập trung (To-Be)</h2>
+            <p>Gộp tải &amp; dự phòng 3 nhà mạng trên MikroTik CCR2004-16G-2S+: đồng bộ cả UniFi và LAN Tầng 4 về SW 4 (điểm chờ ngoài WC T4), kéo cáp thẳng xuống 3 Switch Tầng hầm (5B, 3B, 1B) và loại bỏ hoàn toàn SW Tủ Rack T4 cùng 3 Switch thừa (5A, 3A, 1A).</p>
+          </div>
+          <span class="panel-tag">MIKROTIK CCR2004 · 3 WAN · BỎ 4 SW THỪA</span>
+        </div>
+
+        <div class="diagram-container">
+          <svg class="schematic-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="target-net-title target-net-desc">
+            <title id="target-net-title">Sơ đồ quy hoạch hạ tầng mạng tập trung To-Be</title>
+            <desc id="target-net-desc">Kiến trúc mạng sau quy hoạch dùng MikroTik CCR2004-16G-2S+ tại tủ rack tầng 4 kết nối 3 đường WAN, cấp thẳng tới SW 4 cho cả UniFi và LAN tầng 4 trong khối mạng nội bộ, và kéo thẳng xuống SW 5B, 3B, 1B dưới tầng hầm để lên các tầng 5, 3, 1, 8.</desc>
+
+            <defs>
+              <pattern id="tobe-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+              </pattern>
+
+              <marker id="tobe-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+              </marker>
+
+              <marker id="tobe-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+              </marker>
+
+              <marker id="tobe-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+              </marker>
+            </defs>
+
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <rect width="100%" height="100%" fill="url(#tobe-dots)" opacity="0.55"/>
+
+            <!-- Zones -->
+            <rect x="40" y="44" width="396" height="584" rx="8"
+                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+            <rect x="56" y="52" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="154" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">01 · SERVER T4 (TỦ RACK TỔNG)</text>
+
+            <rect x="524" y="172" width="184" height="456" rx="8"
+                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+            <rect x="564" y="180" width="104" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="616" y="189" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">02 · TẦNG HẦM</text>
+
+            <rect x="768" y="44" width="472" height="368" rx="8"
+                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
+            <rect x="784" y="52" width="200" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="884" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">03 · MẠNG NỘI BỘ (T4 · T5 · T3)</text>
+
+            <rect x="768" y="432" width="472" height="196" rx="8"
+                  fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+            <rect x="784" y="440" width="200" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="884" y="449" fill="#bf4520" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.08em">04 · VÙNG CÁCH LY (HỌP &amp; KHÁCH)</text>
+
+            <!-- Callout -->
+            <text x="602" y="56" fill="#bf4520" font-size="11.5" font-style="italic"
+                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">Đã loại bỏ SW Rack T4 &amp; SW 5A, 3A, 1A</text>
+            <text x="602" y="72" fill="#5a6580" font-size="11" font-style="italic"
+                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">(Gộp chung UniFi &amp; LAN T4 vào SW 4 ngoài WC)</text>
+
+            <!-- Arrows -->
+            <line x1="220" y1="116" x2="276" y2="116" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="220" y1="200" x2="276" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="220" y1="284" x2="276" y2="284" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="220" y1="564" x2="276" y2="564" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
+
+            <line x1="420" y1="120" x2="784" y2="120" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="960" y1="120" x2="1000" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+
+            <line x1="420" y1="240" x2="540" y2="240" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="692" y1="240" x2="784" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="960" y1="240" x2="1000" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+
+            <line x1="420" y1="348" x2="540" y2="348" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="692" y1="348" x2="784" y2="348" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="960" y1="348" x2="1000" y2="348" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+
+            <line x1="420" y1="540" x2="540" y2="540" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+
+            <path d="M 692,524 H 732 Q 740,524 740,516 V 508 Q 740,500 748,500 H 784"
+                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="960" y1="500" x2="1000" y2="500" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+
+            <path d="M 692,556 H 732 Q 740,556 740,564 V 572 Q 740,580 748,580 H 784"
+                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="960" y1="580" x2="1000" y2="580" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+
+            <!-- Arrow Labels -->
+            <rect x="226" y="96" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="248" y="105" fill="#2e5aa8" font-size="7.5"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH1</text>
+
+            <rect x="226" y="180" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="248" y="189" fill="#2e5aa8" font-size="7.5"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH2</text>
+
+            <rect x="226" y="264" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="248" y="273" fill="#2e5aa8" font-size="7.5"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH3</text>
+
+            <rect x="226" y="544" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="248" y="553" fill="#5a6580" font-size="7.5"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH9</text>
+
+            <rect x="508" y="100" width="188" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="602" y="109" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH5 · KHÔNG QUA HẦM · VIETTEL/VNPT</text>
+
+            <rect x="432" y="220" width="96" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="480" y="229" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH6 · BỎ SW 5A</text>
+
+            <rect x="432" y="328" width="96" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="480" y="337" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH7 · BỎ SW 3A</text>
+
+            <rect x="432" y="520" width="96" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="480" y="529" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH8 · BỎ SW 1A</text>
+
+            <!-- Nodes: Zone 1 -->
+            <rect x="56" y="84" width="164" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="84" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="64" y="92" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+            <text x="82" y="101" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 1</text>
+            <text x="138" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Viettel (hoặc VNPT)</text>
+            <text x="138" y="137" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh ~880k</text>
+
+            <rect x="56" y="168" width="164" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="168" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="64" y="176" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+            <text x="82" y="185" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 2</text>
+            <text x="138" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FPT Doanh nghiệp</text>
+            <text x="138" y="221" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh 880k</text>
+
+            <rect x="56" y="252" width="164" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="252" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="64" y="260" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+            <text x="82" y="269" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 3</text>
+            <text x="138" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CMC Telecom</text>
+            <text x="138" y="305" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh &gt;1tr</text>
+
+            <rect x="56" y="340" width="164" height="60" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="340" width="164" height="60" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+            <rect x="64" y="348" width="28" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.35)" stroke-width="0.8"/>
+            <text x="78" y="357" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">OFF</text>
+            <text x="138" y="372" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ngắt FPT T1+8</text>
+            <text x="138" y="388" fill="#5a6580" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tiết kiệm 6,24 tr/năm</text>
+
+            <rect x="56" y="424" width="164" height="80" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="424" width="164" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
+            <rect x="64" y="432" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+            <text x="78" y="441" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HA</text>
+            <text x="138" y="466" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UPS + DrayTek</text>
+            <text x="138" y="484" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Lưu điện &amp; Backup</text>
+
+            <rect x="56" y="524" width="164" height="80" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="524" width="164" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
+            <rect x="64" y="532" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
+            <text x="82" y="541" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WIFI</text>
+            <text x="138" y="566" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi Controller</text>
+            <text x="138" y="584" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">1 SSID · Roaming</text>
+
+            <rect x="276" y="84" width="144" height="520" rx="6" fill="#f5f5f5"/>
+            <rect x="276" y="84" width="144" height="520" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+            <rect x="284" y="92" width="40" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+            <text x="304" y="101" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+            <text x="412" y="592" fill="rgba(191,69,32,0.10)" font-size="32" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">16G</text>
+            <text x="348" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">MikroTik CCR2004</text>
+            <text x="348" y="306" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">CCR2004-16G-2S+</text>
+            <text x="348" y="334" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Gộp tải 3 WAN</text>
+            <text x="348" y="352" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Định tuyến 3 IP tĩnh</text>
+            <text x="348" y="370" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">VLAN · Loop Protect</text>
+            <text x="348" y="388" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Dư 8G + 2 SFP+</text>
+
+            <!-- Nodes: Zone 2 (Tầng hầm) -->
+            <rect x="540" y="208" width="152" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="540" y="208" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="548" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="560" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="616" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 5B</text>
+            <text x="616" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục lên T5</text>
+
+            <rect x="540" y="316" width="152" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="540" y="316" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="548" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="560" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="616" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 3B</text>
+            <text x="616" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục lên T3</text>
+
+            <rect x="540" y="508" width="152" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="540" y="508" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="548" y="516" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="560" y="525" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="616" y="542" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 1B</text>
+            <text x="616" y="559" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục T1 &amp; T8</text>
+
+            <!-- Nodes: Zone 3 (Mạng Nội Bộ T4, T5, T3) -->
+            <rect x="784" y="88" width="176" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="784" y="88" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="792" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="804" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="872" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 4 (Ngoài WC T4)</text>
+            <text x="872" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Điểm chờ T4 · Viettel/VNPT</text>
+
+            <rect x="1000" y="88" width="224" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="1000" y="88" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1008" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1020" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T4</text>
+            <text x="1112" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 4</text>
+            <text x="1112" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">HBU · CCS · Ticketing · Roaming</text>
+
+            <rect x="784" y="208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="784" y="208" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="792" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="804" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="872" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 5</text>
+            <text x="872" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T5 · Ưu tiên FPT</text>
+
+            <rect x="1000" y="208" width="224" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="1000" y="208" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1008" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1020" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T5</text>
+            <text x="1112" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 5</text>
+            <text x="1112" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bộ phận Tech · Roaming</text>
+
+            <rect x="784" y="316" width="176" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="784" y="316" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="792" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="804" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="872" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 3</text>
+            <text x="872" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T3 · Ưu tiên CMC</text>
+
+            <rect x="1000" y="316" width="224" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="1000" y="316" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1008" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1020" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T3</text>
+            <text x="1112" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 3</text>
+            <text x="1112" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Sale · AM · MICE · Acc</text>
+
+            <!-- Nodes: Zone 4 (Vùng cách ly T1 & T8) -->
+            <rect x="784" y="468" width="176" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="784" y="468" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="792" y="476" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="804" y="485" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="872" y="502" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 1</text>
+            <text x="872" y="519" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T1 · Gộp 3 WAN</text>
+
+            <rect x="1000" y="468" width="224" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="1000" y="468" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1008" y="476" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1020" y="485" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T1</text>
+            <text x="1112" y="502" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 1</text>
+            <text x="1112" y="519" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng họp · Lễ tân</text>
+
+            <rect x="784" y="548" width="176" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="784" y="548" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="792" y="556" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="804" y="565" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="872" y="582" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 8</text>
+            <text x="872" y="599" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T8 · Giới hạn QoS</text>
+
+            <rect x="1000" y="548" width="224" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="1000" y="548" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1008" y="556" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1020" y="565" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T8</text>
+            <text x="1112" y="582" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Tầng 8</text>
+            <text x="1112" y="599" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Khách &amp; Họp Tầng 8</text>
+
+            <!-- Legend -->
+            <line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+            <text x="40" y="684" fill="#4f5d75" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" letter-spacing="0.12em">CHÚ GIẢI</text>
+
+            <rect x="120" y="675" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+            <text x="142" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Core Router</text>
+
+            <rect x="228" y="675" width="16" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <text x="250" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">WAN / Phụ trợ</text>
+
+            <rect x="348" y="675" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <text x="370" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Switch chia mạng</text>
+
+            <rect x="476" y="675" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <text x="498" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Điểm cuối (UniFi/LAN)</text>
+
+            <rect x="632" y="675" width="16" height="12" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="654" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Ngắt bỏ</text>
+
+            <rect x="720" y="675" width="16" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="742" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cách ly Firewall</text>
+
+            <line x1="852" y1="681" x2="880" y2="681" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <text x="888" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cáp thẳng từ CCR2004</text>
+
+            <line x1="1020" y1="681" x2="1048" y2="681" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <text x="1056" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Trục sẵn có</text>
+
+            <line x1="1144" y1="681" x2="1172" y2="681" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
+            <text x="1180" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Quản trị</text>
+          </svg>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <p class="eyebrow">TỐI ƯU 01 · ĐỒNG BỘ TẦNG 4 &amp; LOẠI BỎ 4 SW THỪA</p>
+            <div class="card-header">
+              <span class="card-dot coral"></span>
+              <h3>Gộp T4 về SW 4 ngoài WC &amp; Bỏ 4 SW trung gian</h3>
+            </div>
+            <ul>
+              <li><strong>Đồng bộ Tầng 4 về 1 Switch duy nhất:</strong> Cả <strong>UniFi</strong> và <strong>Ổ cắm LAN Tầng 4</strong> đều đấu chung vào <strong>SW 4 (điểm chờ ngoài WC T4)</strong> trên 1 đường <code>ETH5</code> từ <code>CCR2004</code> — giúp thiết bị WiFi và máy bàn LAN ở T4 thông mạng nội tầng tốc độ cao và đồng bộ cấu trúc với Tầng 5, Tầng 3.</li>
+              <li><strong>Kéo thẳng xuống Tầng hầm, bỏ 4 Switch thừa:</strong> Kéo 3 đường Cat6 từ <code>ETH6, ETH7, ETH8</code> đi thẳng xuống <code>SW 5B, SW 3B, SW 1B</code> dưới hầm — <strong>thu hồi bỏ hẳn SW Tủ Rack T4 và 3 con SW 5A, 3A, 1A</strong> ngoài trần WC T4.</li>
+              <li><strong>Kho dự phòng 0 đồng:</strong> 4 con Switch thu hồi được cất tại phòng Server T4 làm thiết bị thay nóng tức thì cho <strong>SW 4</strong> hoặc cụm Switch tầng hầm.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">TỐI ƯU 02 · ĐỊNH TUYẾN 3 WAN &amp; BẢO MẬT CÁCH LY</p>
+            <div class="card-header">
+              <span class="card-dot link"></span>
+              <h3>3 đường IP tĩnh + Cô lập lỗi Loop theo từng tầng</h3>
+            </div>
+            <ul>
+              <li><strong>Viettel thay VNPT (hoặc giữ VNPT nếu tòa nhà chưa có cáp Viettel)</strong> + <strong>FPT 880k</strong> + <strong>CMC &gt;1tr</strong>; ngắt gói <strong>FPT 520k (T1+8)</strong> tiết kiệm <strong>6,24 triệu/năm</strong>.</li>
+              <li><strong>Mỗi tầng 1 cổng vật lý riêng trên CCR2004:</strong> <code>ETH5</code> (Tầng 4), <code>ETH6</code> (Tầng 5), <code>ETH7</code> (Tầng 3), <code>ETH8</code> (Tầng 1 &amp; 8). Bật <strong>Loop Protect</strong> trên cả 4 cổng để nhánh tầng nào cắm nhầm dây chỉ tự khóa nhánh đó, các tầng còn lại không bị sập theo.</li>
+              <li><strong>Định tuyến IP tĩnh &amp; Vùng cách ly:</strong> Ưu tiên T4 đi Viettel/VNPT, T5 đi FPT, T3 đi CMC và Failover tự động khi đứt cáp; toàn bộ nhánh <code>ETH8</code> (<code>SW 1B</code> → T1 &amp; T8) đưa vào <strong>Vùng cách ly Firewall</strong> cho Khách &amp; Phòng họp.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">TỐI ƯU 03 · DỰ PHÒNG NÓNG &amp; WIFI ROAMING</p>
+            <div class="card-header">
+              <span class="card-dot ink"></span>
+              <h3>Tăng độ ổn định nguồn điện &amp; Trải nghiệm WiFi</h3>
+            </div>
+            <ul>
+              <li><strong>Gọn nguồn điện Trần WC &amp; Hầm:</strong> Ngoài lỗ thăm trần WC T4 giờ chỉ còn <strong>duy nhất 1 cục nguồn của SW 4</strong> (thay vì 4 cục như trước); cố định lại ổ điện hầm cho <code>SW 5B, 3B, 1B</code> và dán nhãn 2 đầu cáp.</li>
+              <li><strong>UPS + DrayTek 300B Backup tại Rack T4:</strong> Giữ 1 con DrayTek 300B chép sẵn 3 tài khoản PPPoE làm Router dự phòng nóng + gắn UPS lưu điện cho Tủ Rack T4.</li>
+              <li><strong>Đồng bộ UniFi Roaming (T4, T5, T3):</strong> Cài <strong>UniFi Controller (miễn phí)</strong> tại cổng <code>ETH9</code> để quản lý tập trung các cục UniFi nội bộ phát chung 1 SSID Roaming mượt mà.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────────────────────────────────────────────
+           PANEL 03: ƯU ĐIỂM HỆ THỐNG MỚI, BẢO MẬT WEB NỘI BỘ & CHI PHÍ
+           ─────────────────────────────────────────────────────────────────── -->
+      <section id="panel-pros" class="tab-panel" aria-label="Ưu điểm và hiệu quả quy hoạch mới">
+        <div class="panel-intro">
+          <div>
+            <h2>03. Ưu điểm hệ thống mới, Bảo mật Web nội bộ &amp; Tối ưu chi phí</h2>
+            <p>Tổng hợp các giá trị vận hành, cơ chế chặn Khách họp (T1 &amp; T8) truy cập Web nội bộ khi dùng chung IP tĩnh, và dự toán chi phí đầu tư tinh gọn.</p>
+          </div>
+          <span class="panel-tag">BÁO CÁO ĐỀ XUẤT PHÊ DUYỆT</span>
+        </div>
+
+        <!-- 4 Top KPI Summary Boxes -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <p class="kpi-label">ĐỘ ỔN ĐỊNH ĐƯỜNG TRUYỀN</p>
+            <p class="kpi-value accent">100% Failover</p>
+            <p class="kpi-sub">Đứt 1–2 cáp nhà mạng vẫn tự động chuyển mạch, 0 giây tê liệt tầng làm việc.</p>
+          </div>
+
+          <div class="kpi-box">
+            <p class="kpi-label">TINH GỌN PHẦN CỨNG</p>
+            <p class="kpi-value link">-4 Switch thừa</p>
+            <p class="kpi-sub">Bỏ SW Rack T4 &amp; 3 SW trần WC (5A, 3A, 1A); thu hồi làm kho Backup thay nóng 0đ.</p>
+          </div>
+
+          <div class="kpi-box">
+            <p class="kpi-label">TIẾT KIỆM CƯỚC ĐỊNH KỲ</p>
+            <p class="kpi-value">6,24 tr / năm</p>
+            <p class="kpi-sub">Ngắt đường FPT 520k/tháng (T1+8) bị trùng nhà mạng, gộp vào 3 đường lớn.</p>
+          </div>
+
+          <div class="kpi-box">
+            <p class="kpi-label">NGÂN SÁCH ĐẦU TƯ CHỐT</p>
+            <p class="kpi-value">23,05 triệu</p>
+            <p class="kpi-sub">Đã gồm 10% VAT (giảm thêm 3,1tr phần quang thừa so với bản tinh giảm 26,15tr).</p>
+          </div>
+        </div>
+
+        <!-- 6 Core Advantages (2x3 Grid) -->
+        <div class="cards-2x3">
+          <div class="card">
+            <p class="eyebrow coral-text">ƯU ĐIỂM 01 · CHẤM DỨT RỚT MẠNG CỤC BỘ</p>
+            <div class="card-header">
+              <span class="card-dot coral"></span>
+              <h3>Dự phòng chéo 3 nhà mạng độc lập</h3>
+            </div>
+            <ul>
+              <li>Gộp 3 hạ tầng độc lập (<strong>Viettel/VNPT + FPT + CMC</strong>) trên <code>CCR2004</code> (nguồn điện đôi dự phòng Dual PSU).</li>
+              <li>Loại bỏ cảnh "mạng tầng nào đứt tầng đó nghỉ, tầng khác thừa mạng không san sẻ được".</li>
+              <li>Tổng băng thông gộp đạt <strong>~2–3 Gbps</strong> cho các tác vụ họp video và tải dữ liệu lớn (vượt xa giới hạn &lt;900Mbps của DrayTek 300B cũ).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">ƯU ĐIỂM 02 · TƯƠNG THÍCH NGHIỆP VỤ</p>
+            <div class="card-header">
+              <span class="card-dot link"></span>
+              <h3>Giữ chuẩn 3 IP tĩnh (Vé, Tổng đài, Server)</h3>
+            </div>
+            <ul>
+              <li>Định tuyến theo chính sách (<strong>Policy Routing</strong>): ghim ưu tiên Tầng 4 đi <strong>Viettel/VNPT</strong>, Tầng 5 (Tech) đi <strong>FPT</strong>, Tầng 3 (Sale/Acc) đi <strong>CMC</strong>.</li>
+              <li>Giữ nguyên mọi phiên HTTPS, cổng xuất vé đại lý, tổng đài VoIP (CCS), Ngân hàng/Thuế và Server Whitelist — không bao giờ bị văng đăng nhập do nhảy IP.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">ƯU ĐIỂM 03 · GIẢM RỦI RO VẬT LÝ</p>
+            <div class="card-header">
+              <span class="card-dot ink"></span>
+              <h3>Giảm 50% trạm nối tiếp &amp; Sẵn đồ Backup</h3>
+            </div>
+            <ul>
+              <li>Trần ngoài WC T4 từ 4 cục Switch chật nóng nay chỉ còn <strong>duy nhất 1 con SW 4</strong> cấp đồng bộ cho cả UniFi &amp; LAN T4.</li>
+              <li>Các tuyến T5, T3, T1+8 đi thẳng từ <code>CCR2004</code> xuống hầm (từ 4 trạm Switch nối tiếp rút xuống còn 2 trạm).</li>
+              <li><strong>4 Switch thu hồi + 1 DrayTek 300B cũ</strong> trở thành kho dự phòng thay nóng trong 2 phút.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">ƯU ĐIỂM 04 · CHỐNG SẬP DÂY CHUYỀN</p>
+            <div class="card-header">
+              <span class="card-dot coral"></span>
+              <h3>Cô lập sự cố cắm nhầm dây (Loop Protect)</h3>
+            </div>
+            <ul>
+              <li>Mỗi nhánh tầng đi vào 1 cổng riêng (<code>ETH5..ETH8</code>) trên <code>CCR2004</code>.</li>
+              <li>Khi nhân viên ở 1 tầng cắm nhầm 2 đầu dây mạng vào ổ tường gây Loop trên Switch thường, <code>CCR2004</code> chỉ tự khóa tạm thời cổng tầng đó — <strong>các tầng còn lại vẫn làm việc bình thường 100%</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">ƯU ĐIỂM 05 · ĐỒNG BỘ TRẢI NGHIỆM</p>
+            <div class="card-header">
+              <span class="card-dot link"></span>
+              <h3>Thông tài nguyên nội bộ &amp; WiFi Roaming 0đ</h3>
+            </div>
+            <ul>
+              <li>Các tầng 3, 4, 5 có thể in ấn qua máy in mạng chung và truy cập NAS/Server nội bộ tốc độ Gigabit theo phân quyền.</li>
+              <li>Quản lý toàn bộ cục phát <strong>UniFi</strong> qua <strong>UniFi Controller (miễn phí)</strong>, phát đồng nhất <strong>1 tên WiFi Roaming</strong> cho khối văn phòng.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">ƯU ĐIỂM 06 · ĐẦU TƯ DÀI HẠN 5–7 NĂM</p>
+            <div class="card-header">
+              <span class="card-dot ink"></span>
+              <h3>Dư địa mở rộng lớn, tự hoàn vốn từ tiền cước</h3>
+            </div>
+            <ul>
+              <li>Tiết kiệm <strong>6,24 triệu/năm</strong> tiền cước FPT T1+8 + tiết kiệm <strong>3,1 triệu</strong> vật tư quang dư thừa.</li>
+              <li><code>CCR2004-16G-2S+</code> chịu tải tới ~1.000 thiết bị và vẫn <strong>còn trống 8 cổng Gigabit + 2 cổng quang 10G SFP+</strong> để mở rộng thêm Server, Camera hoặc thuê thêm tầng mới.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Dedicated Security Callout Section: Protecting Internal Web App from T1 & T8 Guests -->
+        <div class="security-section">
+          <p class="eyebrow coral-text" style="font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:0.35rem;">GIẢI PHÁP BẢO MẬT TRỌNG TÂM · XỬ LÝ LO NGẠI WHITELIST IP TĨNH</p>
+          <h3 style="font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.3rem;">Làm sao chặn tuyệt đối Khách họp (Tầng 1 &amp; Tầng 8) truy cập Web nội bộ khi Tech đang Allow cả 3 IP tĩnh?</h3>
+          <p style="font-size:0.82rem;color:var(--color-muted);line-height:1.55;">Khi ngắt đường FPT 520k riêng, Khách ở Tầng 1 &amp; 8 sẽ đi ra Internet qua chung 3 đường WAN IP tĩnh. Để Khách không lợi dụng được IP tĩnh đã Whitelist trên Server Web nội bộ, đội Tech triển khai ngay trên <code>MikroTik CCR2004</code> (chi phí 0 đồng):</p>
+
+          <div class="security-grid">
+            <div class="security-item">
+              <h4>1. Nếu Web nội bộ chạy IP riêng (VPS / AWS / Server)</h4>
+              <p>Tạo 1 luật Firewall ở đầu bảng trên <code>CCR2004</code>: <strong>Chặn (DROP) mọi kết nối từ cổng <code>ETH8</code> (T1 + T8) đi tới danh sách IP của Web nội bộ</strong>.<br>• Khách đi trực tiếp hoặc đổi DNS <code>8.8.8.8</code> → Bị <strong>MikroTik cắt ngay từ trong nhà</strong>.<br>• Khách bật VPN / 4G để vòng qua MikroTik → Mất IP tĩnh công ty nên bị <strong>Firewall Whitelist trên Server của Tech chặn đứng</strong>!</p>
+            </div>
+
+            <div class="security-item">
+              <h4>2. Nếu Web nội bộ bọc sau Cloudflare (Đám mây cam)</h4>
+              <p>Cấu hình tách luồng IP ngay trên <code>CCR2004</code>:<br>• Ép toàn bộ truy cập từ cổng <code>ETH8</code> (Khách T1 + T8) chỉ đi ra ngoài bằng <strong>1 IP cố định</strong> (ví dụ đi qua đường CMC).<br>• Ép truy cập tới Web nội bộ từ T3, T4, T5 luôn đi qua <strong>2 IP tĩnh còn lại (Viettel/VNPT &amp; FPT)</strong>, và Tech trên Cloudflare <strong>chỉ Allow đúng 2 IP tĩnh này</strong>.</p>
+            </div>
+
+            <div class="security-item">
+              <h4>3. Hỗ trợ Nhân viên ngồi họp ở Tầng 1 vào Web nội bộ</h4>
+              <p>• <strong>Phương án 0 đồng (Khuyên dùng):</strong> Bật sẵn <strong>WireGuard VPN</strong> bản quyền miễn phí trên <code>CCR2004</code>. Nhân viên mang laptop xuống Phòng họp T1 (hoặc làm việc tại nhà) bấm 1 chạm (0,5s) để xác thực vào vùng Nội bộ.<br>• <strong>Hoặc tách theo tên WiFi (~1,5 triệu):</strong> Thay <code>SW 1B</code> &amp; <strong>SW Tầng 1</strong> bằng 2 Switch 8 cổng có VLAN để phát riêng <em>WiFi Nhân viên</em> và <em>WiFi Khách</em> tại Tầng 1.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-side Tables: Before/After Comparison + Optimized Quote -->
+        <div class="tables-grid">
+          <div class="table-card">
+            <p class="eyebrow" style="font-size:0.64rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-soft);margin-bottom:0.3rem;">ĐỐI CHIẾU TỔNG THỂ</p>
+            <h3 style="font-size:0.92rem;font-weight:600;margin-bottom:0.5rem;">So sánh Trước &amp; Sau quy hoạch</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí vận hành</th>
+                  <th>Hệ thống cũ (4× DrayTek 300B)</th>
+                  <th>Hệ thống mới (MikroTik CCR2004)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Khi đứt 1 cáp nhà mạng</strong></td>
+                  <td>Mất mạng hoàn toàn cả tầng đó</td>
+                  <td><strong>Tự động Failover chéo</strong>, 0s gián đoạn</td>
+                </tr>
+                <tr>
+                  <td><strong>Đường truyền &amp; Cước</strong></td>
+                  <td>4 đường (trùng 2 đường FPT)</td>
+                  <td><strong>3 nhà mạng độc lập</strong> · Giảm 6,24 tr/năm</td>
+                </tr>
+                <tr>
+                  <td><strong>Switch trên trần WC T4</strong></td>
+                  <td>Nhét 4 cục (<code>SW 4, 5A, 3A, 1A</code>)</td>
+                  <td>Chỉ giữ <strong>1 cục SW 4</strong> (đồng bộ T4)</td>
+                </tr>
+                <tr>
+                  <td><strong>Sự cố cắm Loop dây</strong></td>
+                  <td>Treo nhánh rộng, khó tìm điểm lỗi</td>
+                  <td>Tự khóa riêng cổng lỗi (<code>Loop Protect</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Bảo mật Web nội bộ</strong></td>
+                  <td>Phải nuôi gói FPT 520k riêng cho T1+8</td>
+                  <td>Khóa kẹp 2 lớp Firewall + tách vùng 0đ</td>
+                </tr>
+                <tr>
+                  <td><strong>WiFi &amp; Thiết bị dự phòng</strong></td>
+                  <td>4 mạng WiFi chia cắt, không sẵn đồ thay</td>
+                  <td><strong>1 SSID Roaming</strong> + Sẵn 4 SW &amp; 1 Router Backup</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <p class="eyebrow" style="font-size:0.64rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-soft);margin-bottom:0.3rem;">RÀ SOÁT BẢNG BÁO GIÁ</p>
+            <h3 style="font-size:0.92rem;font-weight:600;margin-bottom:0.5rem;">Danh mục đầu tư tối ưu cần duyệt</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hạng mục</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align:right;">Thành tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MikroTik CCR2004-16G-2S+</strong></td>
+                  <td><span class="badge-keep">DUYỆT MUA</span></td>
+                  <td class="num">13.000.000</td>
+                </tr>
+                <tr>
+                  <td><strong>1 thùng cáp Cat6 đồng nguyên chất</strong><br><span style="font-size:0.74rem;">(Yêu cầu ghi rõ CommScope / LS / Alantek)</span></td>
+                  <td><span class="badge-keep">DUYỆT MUA</span></td>
+                  <td class="num">2.950.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Nhân công kéo lại trục, đấu tủ &amp; cấu hình</strong></td>
+                  <td><span class="badge-keep">DUYỆT MUA</span></td>
+                  <td class="num">4.000.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Gói vật tư phụ</strong> (hạt Cat6 xịn, gen, nhãn)</td>
+                  <td><span class="badge-keep">DUYỆT MUA</span></td>
+                  <td class="num">1.000.000</td>
+                </tr>
+                <tr>
+                  <td class="strike">Module SFP+ AOC 3m (1,3tr) + Dây nhảy quang (720k) + Hàn quang (800k)</td>
+                  <td><span class="badge-cut">CẮT BỎ</span></td>
+                  <td class="num strike">2.820.000</td>
+                </tr>
+                <tr style="background:var(--color-paper);">
+                  <td colspan="2"><strong>Tổng sau tối ưu (Đã gồm 10% VAT)</strong><br><span style="font-size:0.73rem;">(So với bản tinh giảm cũ: 26.147.000đ)</span></td>
+                  <td class="num" style="font-size:0.9rem;font-weight:600;color:var(--color-accent);">23.045.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>HỒ SƠ QUY HOẠCH HẠ TẦNG MẠNG VĂN PHÒNG · TẦNG 1 · 3 · 4 · 5 · 8</span>
+      <span>BẤM PHÍM 1 · 2 · 3 HOẶC CHỌN BLOCK PHÍA TRÊN ĐỂ CHUYỂN NỘI DUNG</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var hashToRadio = {
+        '#hien-tai': 'tab-asis',
+        '#quy-hoach-moi': 'tab-tobe',
+        '#uu-diem': 'tab-pros'
+      };
+      var keyToRadio = {
+        '1': 'tab-asis',
+        '2': 'tab-tobe',
+        '3': 'tab-pros'
+      };
+
+      function applyHash() {
+        var id = hashToRadio[window.location.hash];
+        if (id) {
+          var el = document.getElementById(id);
+          if (el) el.checked = true;
+        }
+      }
+
+      applyHash();
+      window.addEventListener('hashchange', applyHash);
+
+      document.querySelectorAll('.nav-block[data-hash]').forEach(function (label) {
+        label.addEventListener('click', function () {
+          var h = label.getAttribute('data-hash');
+          if (h && history.replaceState) {
+            history.replaceState(null, '', h);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        var id = keyToRadio[e.key];
+        if (id) {
+          var radio = document.getElementById(id);
+          if (radio) {
+            radio.checked = true;
+            var lbl = document.querySelector('label[for="' + id + '"]');
+            if (lbl && lbl.dataset.hash && history.replaceState) {
+              history.replaceState(null, '', lbl.dataset.hash);
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
