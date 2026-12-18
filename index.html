@@ -571,6 +571,140 @@
       color: var(--color-soft);
     }
 
+    .section-block {
+      margin-top: 1.5rem;
+    }
+
+    .section-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-kicker h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      line-height: 1.25;
+    }
+
+    .section-kicker .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .exec-card {
+      background: #ffffff;
+      border: 1px solid rgba(191,69,32,0.40);
+      border-top: 3px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 1.35rem;
+      overflow-x: auto;
+    }
+
+    .compare-card {
+      background: #ffffff;
+      border: 1px solid rgba(46,90,168,0.35);
+      border-top: 3px solid var(--color-link);
+      border-radius: 6px;
+      padding: 1.35rem;
+      overflow-x: auto;
+    }
+
+    .savings-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    @media (max-width: 820px) {
+      .savings-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .savings-pill {
+      background: var(--color-paper);
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .savings-pill.highlight {
+      background: rgba(191,69,32,0.06);
+      border-color: rgba(191,69,32,0.35);
+    }
+
+    .savings-pill.blue {
+      background: rgba(46,90,168,0.05);
+      border-color: rgba(46,90,168,0.30);
+    }
+
+    .savings-pill .sp-label {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    .savings-pill .sp-val {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      line-height: 1.15;
+    }
+
+    .savings-pill.highlight .sp-val {
+      color: var(--color-accent);
+    }
+
+    .savings-pill.blue .sp-val {
+      color: var(--color-link);
+    }
+
+    .savings-pill .sp-sub {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .badge-save {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-accent);
+      background: rgba(191,69,32,0.10);
+      border: 1px solid rgba(191,69,32,0.30);
+      padding: 0.14rem 0.46rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .num-save {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--color-accent) !important;
+    }
+
     /* ── Footer ────────────────────────────────────────────────────── */
     .footer {
       margin-top: 2rem;
@@ -636,19 +770,19 @@
           <span class="nav-block-dot"></span>
           <span>Sơ đồ mạng quy hoạch mới</span>
         </div>
-        <p class="nav-block-desc">MikroTik CCR2004 · 3 WAN độc lập · Đồng bộ T4 về SW 4 ngoài WC · Bỏ 4 Switch trung gian thừa.</p>
+        <p class="nav-block-desc">MikroTik CCR2004 nối thẳng hình sao tới SW các tầng · Bỏ cụm Tầng hầm &amp; 3 SW trần WC · 3 WAN mới.</p>
       </label>
 
       <label for="tab-pros" class="nav-block" data-hash="#uu-diem">
         <div class="nav-block-top">
           <span class="nav-block-eyebrow">BLOCK 03 · HIỆU QUẢ</span>
-          <span class="nav-block-pill">ĐÁNH GIÁ &amp; CHI PHÍ</span>
+          <span class="nav-block-pill">DỰ TOÁN &amp; LỢI ÍCH</span>
         </div>
         <div class="nav-block-title">
           <span class="nav-block-dot"></span>
-          <span>Ưu điểm, Bảo mật &amp; Ngân sách</span>
+          <span>Chốt ngân sách, Cước &amp; Ưu điểm</span>
         </div>
-        <p class="nav-block-desc">6 ưu điểm cốt lõi · Giải pháp chặn Khách T1+8 vào Web nội bộ · Bảng so sánh &amp; dự toán tối ưu.</p>
+        <p class="nav-block-desc">Chốt thiết bị 18,15tr · So sánh cước cũ/mới (tiết kiệm 14,22 tr/năm) · Ưu điểm &amp; Bảo mật Web nội bộ.</p>
       </label>
     </nav>
 
@@ -969,15 +1103,16 @@
           </div>
 
           <div class="card">
-            <p class="eyebrow">GHI CHÚ 02 · CHI TIẾT 4 LUỒNG ĐƯỜNG TRUYỀN</p>
+            <p class="eyebrow">GHI CHÚ 02 · CHI TIẾT 4 GÓI CƯỚC ĐANG DÙNG</p>
             <div class="card-header">
               <span class="card-dot link"></span>
-              <h3>Phân tách 4 đường Internet tại Tủ Rack T4</h3>
+              <h3>Tổng cước hiện tại: 3.421.501 đ/tháng</h3>
             </div>
             <ul>
-              <li><strong>Tầng 4 (VNPT 880k · IP tĩnh):</strong> <code>UniFi T4</code> đi thẳng từ <strong>SW Tủ Rack T4</strong>; <strong>Ổ cắm LAN T4</strong> qua <code>SW 4</code> ở trần WC T4 (bị tách làm 2 nhánh lẻ).</li>
-              <li><strong>Tầng 5 (FPT 880k · IP tĩnh) &amp; Tầng 3 (CMC &gt;1tr · IP tĩnh):</strong> Mỗi tầng đi riêng 1 chuỗi 4 Switch nối tiếp độc lập (<code>Rack T4 -> 5A -> 5B -> SW T5</code> và <code>Rack T4 -> 3A -> 3B -> SW T3</code>).</li>
-              <li><strong>Tầng 1 + 8 (FPT 520k · IP động):</strong> Chạy chung từ Rack T4 xuống tới <code>SW 1B</code> (Tầng hầm), sau đó rẽ nhánh lên <strong>SW Tầng 1</strong> và <strong>SW Tầng 8</strong>.</li>
+              <li><strong>Tầng 5 (FPT Super250 · 880k):</strong> 250 Mbps / 10,8–12,6 Mbps QT · IP tĩnh.</li>
+              <li><strong>Tầng 4 (VNPT FiberEco4 · 880k):</strong> 120 Mbps / 2 Mbps QT · IP tĩnh (<code>UniFi T4</code> và <code>SW 4</code> đang bị tách lẻ).</li>
+              <li><strong>Tầng 3 (CMC Giga Biz Plus+ · 1.100k):</strong> 200 Mbps / 1,5 Mbps QT · IP tĩnh.</li>
+              <li><strong>Tầng 2 / T1+8 (FPT Super250 · 561.501đ):</strong> 250 Mbps / 10,8–12,6 Mbps QT · IP động (trùng nhà mạng FPT).</li>
             </ul>
           </div>
 
@@ -988,8 +1123,8 @@
               <h3>Điểm thuận lợi lớn tại Phòng Server T4</h3>
             </div>
             <ul>
-              <li><strong>Không tốn phí hàn/dời quang:</strong> Cả 4 Converter nhà mạng đã nằm sẵn trong <strong>Tủ Rack Tầng 4</strong> — có thể cắt bỏ toàn bộ mục <em>hàn quang, dây nhảy quang &amp; cáp SFP+ AOC</em> trong báo giá.</li>
-              <li><strong>Ràng buộc thực địa cần tôn trọng:</strong> Đầu chờ LAN âm tường T4 chụm tại trần ngoài WC T4 (cần giữ <strong>SW 4</strong>) và cáp trục lên T1, T3, T5, T8 xuất phát từ hầm (cần giữ <code>SW 5B, 3B, 1B</code>).</li>
+              <li><strong>Không tốn phí hàn/dời quang:</strong> Cả 4 Converter nhà mạng đã nằm sẵn trong <strong>Tủ Rack Tầng 4</strong> — cắt bỏ toàn bộ mục <em>hàn quang, dây nhảy quang &amp; cáp SFP+ AOC</em> trong báo giá.</li>
+              <li><strong>Đầu chờ Tầng 4:</strong> Dây LAN phòng T4 chụm tại lỗ thăm trần ngoài WC T4, nên giữ gọn 1 con <strong>SW 4</strong> tại đó và đồng bộ cả UniFi + LAN T4 về chung <strong>SW 4</strong>.</li>
             </ul>
           </div>
         </div>
@@ -1002,15 +1137,15 @@
         <div class="panel-intro">
           <div>
             <h2>02. Sơ đồ quy hoạch hạ tầng mạng tập trung (To-Be)</h2>
-            <p>Gộp tải &amp; dự phòng 3 nhà mạng trên MikroTik CCR2004-16G-2S+: đồng bộ cả UniFi và LAN Tầng 4 về SW 4 (điểm chờ ngoài WC T4), kéo cáp thẳng xuống 3 Switch Tầng hầm (5B, 3B, 1B) và loại bỏ hoàn toàn SW Tủ Rack T4 cùng 3 Switch thừa (5A, 3A, 1A).</p>
+            <p>Gộp tải &amp; dự phòng 3 nhà mạng mới (VNPT FiberEco4 · FPT Super300 Biz Plus · CMC Giga Business Plus+) trên MikroTik CCR2004-16G-2S+: bỏ hẳn cụm Switch Tầng hầm &amp; 3 Switch Trần WC (5A, 3A, 1A), nối thẳng hình sao từ CCR2004 tới từng Switch tầng.</p>
           </div>
-          <span class="panel-tag">MIKROTIK CCR2004 · 3 WAN · BỎ 4 SW THỪA</span>
+          <span class="panel-tag">STAR TOPOLOGY · BỎ TẦNG HẦM · 950 MBPS GỘP</span>
         </div>
 
         <div class="diagram-container">
           <svg class="schematic-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="target-net-title target-net-desc">
             <title id="target-net-title">Sơ đồ quy hoạch hạ tầng mạng tập trung To-Be</title>
-            <desc id="target-net-desc">Kiến trúc mạng sau quy hoạch dùng MikroTik CCR2004-16G-2S+ tại tủ rack tầng 4 kết nối 3 đường WAN, cấp thẳng tới SW 4 cho cả UniFi và LAN tầng 4 trong khối mạng nội bộ, và kéo thẳng xuống SW 5B, 3B, 1B dưới tầng hầm để lên các tầng 5, 3, 1, 8.</desc>
+            <desc id="target-net-desc">Kiến trúc mạng sau quy hoạch dùng MikroTik CCR2004-16G-2S+ tại tủ rack tầng 4 kết nối 3 đường WAN mới của VNPT, FPT, CMC và kéo cáp Cat6 trực tiếp hình sao tới SW 4, SW Tầng 5, SW Tầng 3, SW Tầng 1 và SW Tầng 8.</desc>
 
             <defs>
               <pattern id="tobe-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -1033,245 +1168,222 @@
             <rect width="100%" height="100%" fill="#f5f5f5"/>
             <rect width="100%" height="100%" fill="url(#tobe-dots)" opacity="0.55"/>
 
-            <!-- Zones -->
-            <rect x="40" y="44" width="396" height="584" rx="8"
+            <!-- Zones (3 clean zones — no Tầng Hầm middle zone!) -->
+            <rect x="40" y="44" width="408" height="584" rx="8"
                   fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
             <rect x="56" y="52" width="196" height="12" rx="2" fill="#f5f5f5"/>
             <text x="154" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
                   font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">01 · SERVER T4 (TỦ RACK TỔNG)</text>
 
-            <rect x="524" y="172" width="184" height="456" rx="8"
+            <rect x="740" y="44" width="500" height="356" rx="8"
                   fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
-            <rect x="564" y="180" width="104" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="616" y="189" fill="#5a6580" font-size="8.5" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">02 · TẦNG HẦM</text>
+            <rect x="756" y="52" width="200" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="856" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">02 · MẠNG NỘI BỘ (T4 · T5 · T3)</text>
 
-            <rect x="768" y="44" width="472" height="368" rx="8"
-                  fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
-            <rect x="784" y="52" width="200" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="884" y="61" fill="#5a6580" font-size="8.5" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.10em">03 · MẠNG NỘI BỘ (T4 · T5 · T3)</text>
-
-            <rect x="768" y="432" width="472" height="196" rx="8"
+            <rect x="740" y="420" width="500" height="208" rx="8"
                   fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="784" y="440" width="200" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="884" y="449" fill="#bf4520" font-size="8.5" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.08em">04 · VÙNG CÁCH LY (HỌP &amp; KHÁCH)</text>
+            <rect x="756" y="428" width="200" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="856" y="437" fill="#bf4520" font-size="8.5" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.08em">03 · VÙNG CÁCH LY (HỌP &amp; KHÁCH)</text>
 
-            <!-- Callout -->
-            <text x="602" y="56" fill="#bf4520" font-size="11.5" font-style="italic"
-                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">Đã loại bỏ SW Rack T4 &amp; SW 5A, 3A, 1A</text>
-            <text x="602" y="72" fill="#5a6580" font-size="11" font-style="italic"
-                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">(Gộp chung UniFi &amp; LAN T4 vào SW 4 ngoài WC)</text>
+            <!-- Callout in open Star-Topology corridor -->
+            <text x="594" y="52" fill="#bf4520" font-size="11.5" font-style="italic"
+                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">Nối thẳng hình sao từ CCR2004 tới từng tầng</text>
+            <text x="594" y="68" fill="#5a6580" font-size="10.5" font-style="italic"
+                  font-family="'Noto Serif', 'Instrument Serif', Georgia, serif" text-anchor="middle">(Đã loại bỏ cụm Tầng hầm &amp; 3 SW Trần WC)</text>
 
-            <!-- Arrows -->
-            <line x1="220" y1="116" x2="276" y2="116" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="220" y1="200" x2="276" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="220" y1="284" x2="276" y2="284" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="220" y1="564" x2="276" y2="564" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
+            <!-- Arrows (100% straight horizontal, 0 bends, 0 crossings) -->
+            <line x1="228" y1="116" x2="284" y2="116" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="228" y1="200" x2="284" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="228" y1="284" x2="284" y2="284" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="228" y1="564" x2="284" y2="564" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
 
-            <line x1="420" y1="120" x2="784" y2="120" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="960" y1="120" x2="1000" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <!-- Row 1 (Tầng 4): CCR2004 (ETH5) -> thẳng SW 4 (Ngoài WC T4) -> UniFi & LAN T4 -->
+            <line x1="432" y1="120" x2="756" y2="120" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="948" y1="120" x2="992" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
 
-            <line x1="420" y1="240" x2="540" y2="240" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="692" y1="240" x2="784" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-            <line x1="960" y1="240" x2="1000" y2="240" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <!-- Row 2 (Tầng 5): CCR2004 (ETH6) -> thẳng SW Tầng 5 -> UniFi & LAN T5 -->
+            <line x1="432" y1="228" x2="756" y2="228" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="948" y1="228" x2="992" y2="228" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
 
-            <line x1="420" y1="348" x2="540" y2="348" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <line x1="692" y1="348" x2="784" y2="348" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-            <line x1="960" y1="348" x2="1000" y2="348" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <!-- Row 3 (Tầng 3): CCR2004 (ETH7) -> thẳng SW Tầng 3 -> UniFi & LAN T3 -->
+            <line x1="432" y1="336" x2="756" y2="336" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <line x1="948" y1="336" x2="992" y2="336" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
 
-            <line x1="420" y1="540" x2="540" y2="540" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <!-- Row 4 (Tầng 1): CCR2004 (ETH8) -> thẳng SW Tầng 1 -> UniFi & LAN T1 -->
+            <line x1="432" y1="488" x2="756" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="948" y1="488" x2="992" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
 
-            <path d="M 692,524 H 732 Q 740,524 740,516 V 508 Q 740,500 748,500 H 784"
-                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-            <line x1="960" y1="500" x2="1000" y2="500" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-
-            <path d="M 692,556 H 732 Q 740,556 740,564 V 572 Q 740,580 748,580 H 784"
-                  fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-            <line x1="960" y1="580" x2="1000" y2="580" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <!-- Row 5 (Tầng 8): CCR2004 (ETH9) -> thẳng SW Tầng 8 -> WiFi T8 -->
+            <line x1="432" y1="576" x2="756" y2="576" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <line x1="948" y1="576" x2="992" y2="576" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
 
             <!-- Arrow Labels -->
-            <rect x="226" y="96" width="44" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="248" y="105" fill="#2e5aa8" font-size="7.5"
+            <rect x="234" y="96" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="256" y="105" fill="#2e5aa8" font-size="7.5"
                   font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH1</text>
 
-            <rect x="226" y="180" width="44" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="248" y="189" fill="#2e5aa8" font-size="7.5"
+            <rect x="234" y="180" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="256" y="189" fill="#2e5aa8" font-size="7.5"
                   font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH2</text>
 
-            <rect x="226" y="264" width="44" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="248" y="273" fill="#2e5aa8" font-size="7.5"
+            <rect x="234" y="264" width="44" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="256" y="273" fill="#2e5aa8" font-size="7.5"
                   font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH3</text>
 
-            <rect x="226" y="544" width="44" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="248" y="553" fill="#5a6580" font-size="7.5"
-                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH9</text>
+            <rect x="232" y="544" width="48" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="256" y="553" fill="#5a6580" font-size="7.5"
+                  font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ETH10</text>
 
-            <rect x="508" y="100" width="188" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="602" y="109" fill="#2e5aa8" font-size="8" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH5 · KHÔNG QUA HẦM · VIETTEL/VNPT</text>
+            <!-- 5 Direct Star-Topology Uplink Labels (corridor x=496..692, w=196) -->
+            <rect x="496" y="100" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="594" y="109" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH5 · THẲNG SW 4 · ƯU TIÊN VNPT</text>
 
-            <rect x="432" y="220" width="96" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="480" y="229" fill="#2e5aa8" font-size="8" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH6 · BỎ SW 5A</text>
+            <rect x="496" y="208" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="594" y="217" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH6 · THẲNG SW T5 · ƯU TIÊN FPT</text>
 
-            <rect x="432" y="328" width="96" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="480" y="337" fill="#2e5aa8" font-size="8" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH7 · BỎ SW 3A</text>
+            <rect x="496" y="316" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="594" y="325" fill="#2e5aa8" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH7 · THẲNG SW T3 · ƯU TIÊN CMC</text>
 
-            <rect x="432" y="520" width="96" height="12" rx="2" fill="#f5f5f5"/>
-            <text x="480" y="529" fill="#2e5aa8" font-size="8" font-weight="500"
-                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH8 · BỎ SW 1A</text>
+            <rect x="496" y="468" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="594" y="477" fill="#5a6580" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH8 · THẲNG SW T1 · VLAN HỌP</text>
 
-            <!-- Nodes: Zone 1 -->
-            <rect x="56" y="84" width="164" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="84" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="496" y="556" width="196" height="12" rx="2" fill="#f5f5f5"/>
+            <text x="594" y="565" fill="#5a6580" font-size="8" font-weight="500"
+                  font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.04em">ETH9 · THẲNG SW T8 · VLAN KHÁCH</text>
+
+            <!-- Nodes: Zone 1 (Tủ Rack Server T4) -->
+            <rect x="56" y="84" width="172" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="84" width="172" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
             <rect x="64" y="92" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
             <text x="82" y="101" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 1</text>
-            <text x="138" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Viettel (hoặc VNPT)</text>
-            <text x="138" y="137" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh ~880k</text>
+            <text x="142" y="120" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">VNPT FiberEco4</text>
+            <text x="142" y="137" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">300/6M · IP tĩnh · 686.4k</text>
 
-            <rect x="56" y="168" width="164" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="168" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="56" y="168" width="172" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="168" width="172" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
             <rect x="64" y="176" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
             <text x="82" y="185" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 2</text>
-            <text x="138" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FPT Doanh nghiệp</text>
-            <text x="138" y="221" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh 880k</text>
+            <text x="142" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">FPT Super300 Biz+</text>
+            <text x="142" y="221" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">300/6M · IP tĩnh · 750k</text>
 
-            <rect x="56" y="252" width="164" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="252" width="164" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
+            <rect x="56" y="252" width="172" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="252" width="172" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#2d3142" stroke-width="1"/>
             <rect x="64" y="260" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
             <text x="82" y="269" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WAN 3</text>
-            <text x="138" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CMC Telecom</text>
-            <text x="138" y="305" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bridge · IP tĩnh &gt;1tr</text>
+            <text x="142" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CMC Giga Biz Plus+</text>
+            <text x="142" y="305" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">350/5M · IP tĩnh · 800k</text>
 
-            <rect x="56" y="340" width="164" height="60" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="340" width="164" height="60" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
+            <rect x="56" y="340" width="172" height="60" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="340" width="172" height="60" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="4,3"/>
             <rect x="64" y="348" width="28" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.35)" stroke-width="0.8"/>
             <text x="78" y="357" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">OFF</text>
-            <text x="138" y="372" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ngắt FPT T1+8</text>
-            <text x="138" y="388" fill="#5a6580" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tiết kiệm 6,24 tr/năm</text>
+            <text x="142" y="372" fill="#5a6580" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ngắt FPT Super250</text>
+            <text x="142" y="388" fill="#5a6580" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">IP động · Giảm 561.5k/th</text>
 
-            <rect x="56" y="424" width="164" height="80" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="424" width="164" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
+            <rect x="56" y="424" width="172" height="80" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="424" width="172" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
             <rect x="64" y="432" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
             <text x="78" y="441" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HA</text>
-            <text x="138" y="466" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UPS + DrayTek</text>
-            <text x="138" y="484" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Lưu điện &amp; Backup</text>
+            <text x="142" y="466" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UPS + DrayTek 300B</text>
+            <text x="142" y="484" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Lưu điện &amp; Router Backup</text>
 
-            <rect x="56" y="524" width="164" height="80" rx="6" fill="#f5f5f5"/>
-            <rect x="56" y="524" width="164" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
+            <rect x="56" y="524" width="172" height="80" rx="6" fill="#f5f5f5"/>
+            <rect x="56" y="524" width="172" height="80" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1"/>
             <rect x="64" y="532" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.40)" stroke-width="0.8"/>
             <text x="82" y="541" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WIFI</text>
-            <text x="138" y="566" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi Controller</text>
-            <text x="138" y="584" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">1 SSID · Roaming</text>
+            <text x="142" y="566" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi Controller</text>
+            <text x="142" y="584" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">1 SSID · Fast Roaming</text>
 
-            <rect x="276" y="84" width="144" height="520" rx="6" fill="#f5f5f5"/>
-            <rect x="276" y="84" width="144" height="520" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
-            <rect x="284" y="92" width="40" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
-            <text x="304" y="101" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
-            <text x="412" y="592" fill="rgba(191,69,32,0.10)" font-size="32" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">16G</text>
-            <text x="348" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">MikroTik CCR2004</text>
-            <text x="348" y="306" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">CCR2004-16G-2S+</text>
-            <text x="348" y="334" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Gộp tải 3 WAN</text>
-            <text x="348" y="352" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Định tuyến 3 IP tĩnh</text>
-            <text x="348" y="370" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">VLAN · Loop Protect</text>
-            <text x="348" y="388" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Dư 8G + 2 SFP+</text>
+            <!-- CORE Router: MikroTik CCR2004-16G-2S+ -->
+            <rect x="284" y="84" width="148" height="520" rx="6" fill="#f5f5f5"/>
+            <rect x="284" y="84" width="148" height="520" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+            <rect x="292" y="92" width="40" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+            <text x="312" y="101" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+            <text x="424" y="592" fill="rgba(191,69,32,0.10)" font-size="32" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">16G</text>
+            <text x="358" y="288" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">MikroTik CCR2004</text>
+            <text x="358" y="306" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">CCR2004-16G-2S+</text>
+            <text x="358" y="334" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Gộp tải 3 WAN · 950M</text>
+            <text x="358" y="352" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Định tuyến 3 IP tĩnh</text>
+            <text x="358" y="370" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">VLAN · Loop Protect</text>
+            <text x="358" y="388" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Dư 7G + 2 SFP+</text>
 
-            <!-- Nodes: Zone 2 (Tầng hầm) -->
-            <rect x="540" y="208" width="152" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="540" y="208" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="548" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="560" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="616" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 5B</text>
-            <text x="616" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục lên T5</text>
+            <!-- Nodes: Zone 2 (Mạng Nội Bộ T4, T5, T3) -->
+            <rect x="756" y="88" width="192" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="756" y="88" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="764" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="776" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="852" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 4 (Ngoài WC T4)</text>
+            <text x="852" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Điểm chờ T4 · VNPT 300M</text>
 
-            <rect x="540" y="316" width="152" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="540" y="316" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="548" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="560" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="616" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 3B</text>
-            <text x="616" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục lên T3</text>
+            <rect x="992" y="88" width="232" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="992" y="88" width="232" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1000" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1012" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T4</text>
+            <text x="1108" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 4</text>
+            <text x="1108" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">HBU · CCS · Ticketing · Roaming</text>
 
-            <rect x="540" y="508" width="152" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="540" y="508" width="152" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="548" y="516" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="560" y="525" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="616" y="542" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 1B</text>
-            <text x="616" y="559" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tầng hầm · Trục T1 &amp; T8</text>
+            <rect x="756" y="196" width="192" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="756" y="196" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="764" y="204" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="776" y="213" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="852" y="230" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 5</text>
+            <text x="852" y="247" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T5 · FPT 300M</text>
 
-            <!-- Nodes: Zone 3 (Mạng Nội Bộ T4, T5, T3) -->
-            <rect x="784" y="88" width="176" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="784" y="88" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="792" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="804" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="872" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW 4 (Ngoài WC T4)</text>
-            <text x="872" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Điểm chờ T4 · Viettel/VNPT</text>
+            <rect x="992" y="196" width="232" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="992" y="196" width="232" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1000" y="204" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1012" y="213" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T5</text>
+            <text x="1108" y="230" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 5</text>
+            <text x="1108" y="247" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bộ phận Tech · Roaming</text>
 
-            <rect x="1000" y="88" width="224" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="1000" y="88" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <rect x="1008" y="96" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-            <text x="1020" y="105" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T4</text>
-            <text x="1112" y="122" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 4</text>
-            <text x="1112" y="139" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">HBU · CCS · Ticketing · Roaming</text>
+            <rect x="756" y="304" width="192" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="756" y="304" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="764" y="312" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="776" y="321" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="852" y="338" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 3</text>
+            <text x="852" y="355" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T3 · CMC 350M</text>
 
-            <rect x="784" y="208" width="176" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="784" y="208" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="792" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="804" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="872" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 5</text>
-            <text x="872" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T5 · Ưu tiên FPT</text>
+            <rect x="992" y="304" width="232" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="992" y="304" width="232" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1000" y="312" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1012" y="321" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T3</text>
+            <text x="1108" y="338" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 3</text>
+            <text x="1108" y="355" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Sale · AM · MICE · Acc</text>
 
-            <rect x="1000" y="208" width="224" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="1000" y="208" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <rect x="1008" y="216" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-            <text x="1020" y="225" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T5</text>
-            <text x="1112" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 5</text>
-            <text x="1112" y="259" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Bộ phận Tech · Roaming</text>
+            <!-- Nodes: Zone 3 (Vùng cách ly T1 & T8) -->
+            <rect x="756" y="456" width="192" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="756" y="456" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="764" y="464" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="776" y="473" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="852" y="490" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 1</text>
+            <text x="852" y="507" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T1 · Gộp 3 WAN</text>
 
-            <rect x="784" y="316" width="176" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="784" y="316" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="792" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="804" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="872" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 3</text>
-            <text x="872" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T3 · Ưu tiên CMC</text>
+            <rect x="992" y="456" width="232" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="992" y="456" width="232" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1000" y="464" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1012" y="473" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T1</text>
+            <text x="1108" y="490" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 1</text>
+            <text x="1108" y="507" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng họp · Lễ tân</text>
 
-            <rect x="1000" y="316" width="224" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="1000" y="316" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <rect x="1008" y="324" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-            <text x="1020" y="333" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T3</text>
-            <text x="1112" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 3</text>
-            <text x="1112" y="367" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Sale · AM · MICE · Acc</text>
+            <rect x="756" y="544" width="192" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="756" y="544" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+            <rect x="764" y="552" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+            <text x="776" y="561" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
+            <text x="852" y="578" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 8</text>
+            <text x="852" y="595" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T8 · Giới hạn QoS</text>
 
-            <!-- Nodes: Zone 4 (Vùng cách ly T1 & T8) -->
-            <rect x="784" y="468" width="176" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="784" y="468" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="792" y="476" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="804" y="485" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="872" y="502" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 1</text>
-            <text x="872" y="519" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T1 · Gộp 3 WAN</text>
-
-            <rect x="1000" y="468" width="224" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="1000" y="468" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <rect x="1008" y="476" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-            <text x="1020" y="485" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T1</text>
-            <text x="1112" y="502" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">UniFi &amp; LAN Tầng 1</text>
-            <text x="1112" y="519" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Phòng họp · Lễ tân</text>
-
-            <rect x="784" y="548" width="176" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="784" y="548" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <rect x="792" y="556" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
-            <text x="804" y="565" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SW</text>
-            <text x="872" y="582" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SW Tầng 8</text>
-            <text x="872" y="599" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">Tủ mạng T8 · Giới hạn QoS</text>
-
-            <rect x="1000" y="548" width="224" height="64" rx="6" fill="#f5f5f5"/>
-            <rect x="1000" y="548" width="224" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <rect x="1008" y="556" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-            <text x="1020" y="565" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T8</text>
-            <text x="1112" y="582" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Tầng 8</text>
-            <text x="1112" y="599" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Khách &amp; Họp Tầng 8</text>
+            <rect x="992" y="544" width="232" height="64" rx="6" fill="#f5f5f5"/>
+            <rect x="992" y="544" width="232" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <rect x="1000" y="552" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+            <text x="1012" y="561" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">T8</text>
+            <text x="1108" y="578" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Tầng 8</text>
+            <text x="1108" y="595" fill="#4f5d75" font-size="9.5" font-family="'Geist', sans-serif" text-anchor="middle">WiFi Khách &amp; Họp Tầng 8</text>
 
             <!-- Legend -->
             <line x1="40" y1="652" x2="1240" y2="652" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
@@ -1285,301 +1397,408 @@
             <text x="250" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">WAN / Phụ trợ</text>
 
             <rect x="348" y="675" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-            <text x="370" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Switch chia mạng</text>
+            <text x="370" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Switch tầng</text>
 
-            <rect x="476" y="675" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-            <text x="498" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Điểm cuối (UniFi/LAN)</text>
+            <rect x="456" y="675" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+            <text x="478" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Điểm cuối (UniFi/LAN)</text>
 
-            <rect x="632" y="675" width="16" height="12" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="3,2"/>
-            <text x="654" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Ngắt bỏ</text>
+            <rect x="616" y="675" width="16" height="12" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="638" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Ngắt bỏ</text>
 
-            <rect x="720" y="675" width="16" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
-            <text x="742" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cách ly Firewall</text>
+            <rect x="708" y="675" width="16" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="730" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cách ly Firewall</text>
 
-            <line x1="852" y1="681" x2="880" y2="681" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
-            <text x="888" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cáp thẳng từ CCR2004</text>
+            <line x1="844" y1="681" x2="872" y2="681" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#tobe-arrow-link)"/>
+            <text x="880" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Cáp thẳng Nghiệp vụ</text>
 
-            <line x1="1020" y1="681" x2="1048" y2="681" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
-            <text x="1056" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Trục sẵn có</text>
+            <line x1="1008" y1="681" x2="1036" y2="681" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#tobe-arrow)"/>
+            <text x="1044" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Trục Họp / Nội tầng</text>
 
-            <line x1="1144" y1="681" x2="1172" y2="681" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
-            <text x="1180" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Quản trị</text>
+            <line x1="1156" y1="681" x2="1184" y2="681" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#tobe-arrow)"/>
+            <text x="1192" y="684" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif">Quản trị</text>
           </svg>
         </div>
 
         <div class="cards">
           <div class="card">
-            <p class="eyebrow">TỐI ƯU 01 · ĐỒNG BỘ TẦNG 4 &amp; LOẠI BỎ 4 SW THỪA</p>
+            <p class="eyebrow">TỐI ƯU 01 · NỐI THẲNG HÌNH SAO (STAR TOPOLOGY)</p>
             <div class="card-header">
               <span class="card-dot coral"></span>
-              <h3>Gộp T4 về SW 4 ngoài WC &amp; Bỏ 4 SW trung gian</h3>
+              <h3>Nối thẳng từ CCR2004 tới SW từng tầng</h3>
             </div>
             <ul>
-              <li><strong>Đồng bộ Tầng 4 về 1 Switch duy nhất:</strong> Cả <strong>UniFi</strong> và <strong>Ổ cắm LAN Tầng 4</strong> đều đấu chung vào <strong>SW 4 (điểm chờ ngoài WC T4)</strong> trên 1 đường <code>ETH5</code> từ <code>CCR2004</code> — giúp thiết bị WiFi và máy bàn LAN ở T4 thông mạng nội tầng tốc độ cao và đồng bộ cấu trúc với Tầng 5, Tầng 3.</li>
-              <li><strong>Kéo thẳng xuống Tầng hầm, bỏ 4 Switch thừa:</strong> Kéo 3 đường Cat6 từ <code>ETH6, ETH7, ETH8</code> đi thẳng xuống <code>SW 5B, SW 3B, SW 1B</code> dưới hầm — <strong>thu hồi bỏ hẳn SW Tủ Rack T4 và 3 con SW 5A, 3A, 1A</strong> ngoài trần WC T4.</li>
-              <li><strong>Kho dự phòng 0 đồng:</strong> 4 con Switch thu hồi được cất tại phòng Server T4 làm thiết bị thay nóng tức thì cho <strong>SW 4</strong> hoặc cụm Switch tầng hầm.</li>
+              <li><strong>Xóa bỏ trung gian rườm rà:</strong> Toàn bộ 5 tầng (<code>ETH5..ETH9</code>) nối thẳng từ <code>MikroTik CCR2004</code> tới <strong>SW 4 (ngoài WC T4)</strong>, <strong>SW Tầng 5</strong>, <strong>SW Tầng 3</strong>, <strong>SW Tầng 1</strong> và <strong>SW Tầng 8</strong> — bỏ hoàn toàn <strong>SW Tủ Rack T4</strong>, 3 Switch Trần WC (<code>5A, 3A, 1A</code>) và cụm trung gian Tầng hầm.</li>
+              <li><strong>Đồng bộ Tầng 4:</strong> Cả <strong>UniFi</strong> và <strong>Ổ cắm LAN Tầng 4</strong> gộp chung vào <strong>SW 4</strong> trên 1 đường <code>ETH5</code> duy nhất, đồng bộ cấu trúc với Tầng 5 và Tầng 3.</li>
+              <li><strong>Tách riêng Tầng 1 &amp; Tầng 8:</strong> Hai tầng đi 2 cổng độc lập (<code>ETH8</code> &amp; <code>ETH9</code>), không ảnh hưởng lẫn nhau.</li>
             </ul>
           </div>
 
           <div class="card">
-            <p class="eyebrow">TỐI ƯU 02 · ĐỊNH TUYẾN 3 WAN &amp; BẢO MẬT CÁCH LY</p>
+            <p class="eyebrow">TỐI ƯU 02 · NÂNG CẤP 3 GÓI CƯỚC MỚI &amp; CẮT GÓI THỪA</p>
             <div class="card-header">
               <span class="card-dot link"></span>
-              <h3>3 đường IP tĩnh + Cô lập lỗi Loop theo từng tầng</h3>
+              <h3>Tốc độ tăng vọt · Cước giảm 1.185.101 đ/tháng</h3>
             </div>
             <ul>
-              <li><strong>Viettel thay VNPT (hoặc giữ VNPT nếu tòa nhà chưa có cáp Viettel)</strong> + <strong>FPT 880k</strong> + <strong>CMC &gt;1tr</strong>; ngắt gói <strong>FPT 520k (T1+8)</strong> tiết kiệm <strong>6,24 triệu/năm</strong>.</li>
-              <li><strong>Mỗi tầng 1 cổng vật lý riêng trên CCR2004:</strong> <code>ETH5</code> (Tầng 4), <code>ETH6</code> (Tầng 5), <code>ETH7</code> (Tầng 3), <code>ETH8</code> (Tầng 1 &amp; 8). Bật <strong>Loop Protect</strong> trên cả 4 cổng để nhánh tầng nào cắm nhầm dây chỉ tự khóa nhánh đó, các tầng còn lại không bị sập theo.</li>
-              <li><strong>Định tuyến IP tĩnh &amp; Vùng cách ly:</strong> Ưu tiên T4 đi Viettel/VNPT, T5 đi FPT, T3 đi CMC và Failover tự động khi đứt cáp; toàn bộ nhánh <code>ETH8</code> (<code>SW 1B</code> → T1 &amp; T8) đưa vào <strong>Vùng cách ly Firewall</strong> cho Khách &amp; Phòng họp.</li>
+              <li><strong>3 đường IP tĩnh độc lập (Tổng 950 Mbps / 17 Mbps QT):</strong> <strong>VNPT FiberEco4</strong> (300/6M · 686.4k) + <strong>FPT Super300 Biz Plus</strong> (300/6M · 750k) + <strong>CMC Giga Biz Plus+</strong> (350/5M · 800k).</li>
+              <li><strong>Ngắt gói FPT Super250 IP động (561.501đ):</strong> Xóa trùng lặp nhà mạng FPT, toàn bộ Khách &amp; Phòng họp (T1, T8) chạy trên bể gộp 950 Mbps có Firewall cách ly.</li>
+              <li><strong>Lưu ý IP tĩnh T5 (FPT):</strong> Khi đổi từ gói Super250 (880k) sang Super300 Biz Plus (750k) <strong>có thể bị đổi/mất IP tĩnh cũ</strong> — cần xác nhận FPT giữ nguyên IP (hoặc giữ nguyên gói T5 nếu muốn bảo toàn tuyệt đối IP đang Whitelist).</li>
             </ul>
           </div>
 
           <div class="card">
-            <p class="eyebrow">TỐI ƯU 03 · DỰ PHÒNG NÓNG &amp; WIFI ROAMING</p>
+            <p class="eyebrow">TỐI ƯU 03 · DỰ PHÒNG NÓNG &amp; WIFI ROAMING 0Đ</p>
             <div class="card-header">
               <span class="card-dot ink"></span>
-              <h3>Tăng độ ổn định nguồn điện &amp; Trải nghiệm WiFi</h3>
+              <h3>Tận dụng tối đa thiết bị sẵn có</h3>
             </div>
             <ul>
-              <li><strong>Gọn nguồn điện Trần WC &amp; Hầm:</strong> Ngoài lỗ thăm trần WC T4 giờ chỉ còn <strong>duy nhất 1 cục nguồn của SW 4</strong> (thay vì 4 cục như trước); cố định lại ổ điện hầm cho <code>SW 5B, 3B, 1B</code> và dán nhãn 2 đầu cáp.</li>
-              <li><strong>UPS + DrayTek 300B Backup tại Rack T4:</strong> Giữ 1 con DrayTek 300B chép sẵn 3 tài khoản PPPoE làm Router dự phòng nóng + gắn UPS lưu điện cho Tủ Rack T4.</li>
-              <li><strong>Đồng bộ UniFi Roaming (T4, T5, T3):</strong> Cài <strong>UniFi Controller (miễn phí)</strong> tại cổng <code>ETH9</code> để quản lý tập trung các cục UniFi nội bộ phát chung 1 SSID Roaming mượt mà.</li>
+              <li><strong>Kho dự phòng thay nóng 0 đồng:</strong> Thu hồi toàn bộ Switch trung gian dư thừa + giữ lại <strong>1 DrayTek 300B</strong> (chép sẵn PPPoE) ngay tại Phòng Server T4.</li>
+              <li><strong>UPS lưu điện cho Tủ Rack T4:</strong> Bảo vệ nguồn cho 3 Converter + <code>CCR2004</code> (nguồn đôi Dual PSU).</li>
+              <li><strong>Đồng bộ UniFi Roaming:</strong> Chạy <strong>UniFi Controller (miễn phí)</strong> tại cổng <code>ETH10</code> để quản lý tập trung dàn UniFi, phát chung 1 SSID Roaming toàn khối văn phòng.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <!-- ───────────────────────────────────────────────────────────────────
-           PANEL 03: ƯU ĐIỂM HỆ THỐNG MỚI, BẢO MẬT WEB NỘI BỘ & CHI PHÍ
+           PANEL 03: CHỐT CHI PHÍ ĐẦU TƯ, SO SÁNH GIÁ CƯỚC & ƯU ĐIỂM QUY HOẠCH
            ─────────────────────────────────────────────────────────────────── -->
-      <section id="panel-pros" class="tab-panel" aria-label="Ưu điểm và hiệu quả quy hoạch mới">
+      <section id="panel-pros" class="tab-panel" aria-label="Chốt chi phí, so sánh giá cước và ưu điểm quy hoạch mới">
         <div class="panel-intro">
           <div>
-            <h2>03. Ưu điểm hệ thống mới, Bảo mật Web nội bộ &amp; Tối ưu chi phí</h2>
-            <p>Tổng hợp các giá trị vận hành, cơ chế chặn Khách họp (T1 &amp; T8) truy cập Web nội bộ khi dùng chung IP tĩnh, và dự toán chi phí đầu tư tinh gọn.</p>
+            <h2>03. Chốt chi phí đầu tư, So sánh giá cước &amp; Ưu điểm quy hoạch</h2>
+            <p>Báo cáo tổng hợp trình phê duyệt: <strong>(1)</strong> Dự toán chốt &amp; thiết bị cần mua, <strong>(2)</strong> So sánh cước Internet cũ/mới &amp; lợi ích vận hành, và <strong>(3)</strong> Chi tiết ưu điểm kỹ thuật &amp; bảo mật Web nội bộ.</p>
           </div>
-          <span class="panel-tag">BÁO CÁO ĐỀ XUẤT PHÊ DUYỆT</span>
+          <span class="panel-tag">BÁO CÁO TRÌNH PHÊ DUYỆT</span>
         </div>
 
-        <!-- 4 Top KPI Summary Boxes -->
+        <!-- 4 Top Executive KPI Summary Boxes -->
         <div class="kpi-grid">
           <div class="kpi-box">
-            <p class="kpi-label">ĐỘ ỔN ĐỊNH ĐƯỜNG TRUYỀN</p>
-            <p class="kpi-value accent">100% Failover</p>
-            <p class="kpi-sub">Đứt 1–2 cáp nhà mạng vẫn tự động chuyển mạch, 0 giây tê liệt tầng làm việc.</p>
+            <p class="kpi-label">TỔNG ĐẦU TƯ CHỐT (GỒM VAT)</p>
+            <p class="kpi-value accent">18,15 triệu</p>
+            <p class="kpi-sub">Tạm tính 16,50tr (12,5tr thiết bị + 4tr nhân công/vật tư phụ) + VAT 10% (1,65tr).</p>
           </div>
 
           <div class="kpi-box">
-            <p class="kpi-label">TINH GỌN PHẦN CỨNG</p>
-            <p class="kpi-value link">-4 Switch thừa</p>
-            <p class="kpi-sub">Bỏ SW Rack T4 &amp; 3 SW trần WC (5A, 3A, 1A); thu hồi làm kho Backup thay nóng 0đ.</p>
+            <p class="kpi-label">TIẾT KIỆM CƯỚC / THÁNG</p>
+            <p class="kpi-value accent">-1.185.101 đ</p>
+            <p class="kpi-sub">Giảm <strong>34,6%</strong> chi phí mạng hàng tháng (từ 3,42tr xuống 2,24tr/tháng).</p>
           </div>
 
           <div class="kpi-box">
-            <p class="kpi-label">TIẾT KIỆM CƯỚC ĐỊNH KỲ</p>
-            <p class="kpi-value">6,24 tr / năm</p>
-            <p class="kpi-sub">Ngắt đường FPT 520k/tháng (T1+8) bị trùng nhà mạng, gộp vào 3 đường lớn.</p>
+            <p class="kpi-label">TIẾT KIỆM CƯỚC / NĂM</p>
+            <p class="kpi-value link">14,22 tr / năm</p>
+            <p class="kpi-sub">Tự hoàn vốn đầu tư sau <strong>~15,3 tháng</strong> chỉ từ tiền cước; thiết bị dùng 5–7 năm.</p>
           </div>
 
           <div class="kpi-box">
-            <p class="kpi-label">NGÂN SÁCH ĐẦU TƯ CHỐT</p>
-            <p class="kpi-value">23,05 triệu</p>
-            <p class="kpi-sub">Đã gồm 10% VAT (giảm thêm 3,1tr phần quang thừa so với bản tinh giảm 26,15tr).</p>
+            <p class="kpi-label">BĂNG THÔNG &amp; DỰ PHÒNG</p>
+            <p class="kpi-value">950 Mbps</p>
+            <p class="kpi-sub">Gộp 3 nhà mạng VNPT + FPT + CMC · <strong>100% Failover 0s</strong> · Lưu ý xác nhận giữ IP tĩnh T5.</p>
           </div>
         </div>
 
-        <!-- 6 Core Advantages (2x3 Grid) -->
-        <div class="cards-2x3">
-          <div class="card">
-            <p class="eyebrow coral-text">ƯU ĐIỂM 01 · CHẤM DỨT RỚT MẠNG CỤC BỘ</p>
-            <div class="card-header">
-              <span class="card-dot coral"></span>
-              <h3>Dự phòng chéo 3 nhà mạng độc lập</h3>
+        <!-- ═══════════════════════════════════════════════════════════════
+             MỤC 01 (TRÊN CÙNG): CHỐT GIÁ TIỀN & THIẾT BỊ CẦN MUA
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="section-block">
+          <div class="section-kicker">
+            <div>
+              <p class="eyebrow">MỤC 01 · PHÊ DUYỆT NGÂN SÁCH ĐẦU TƯ</p>
+              <h3>Chốt giá tiền &amp; Danh mục thiết bị cần mua</h3>
             </div>
-            <ul>
-              <li>Gộp 3 hạ tầng độc lập (<strong>Viettel/VNPT + FPT + CMC</strong>) trên <code>CCR2004</code> (nguồn điện đôi dự phòng Dual PSU).</li>
-              <li>Loại bỏ cảnh "mạng tầng nào đứt tầng đó nghỉ, tầng khác thừa mạng không san sẻ được".</li>
-              <li>Tổng băng thông gộp đạt <strong>~2–3 Gbps</strong> cho các tác vụ họp video và tải dữ liệu lớn (vượt xa giới hạn &lt;900Mbps của DrayTek 300B cũ).</li>
-            </ul>
+            <span class="badge-save">HOÀN VỐN SAU ~15,3 THÁNG TỪ TIỀN CƯỚC</span>
           </div>
 
-          <div class="card">
-            <p class="eyebrow">ƯU ĐIỂM 02 · TƯƠNG THÍCH NGHIỆP VỤ</p>
-            <div class="card-header">
-              <span class="card-dot link"></span>
-              <h3>Giữ chuẩn 3 IP tĩnh (Vé, Tổng đài, Server)</h3>
-            </div>
-            <ul>
-              <li>Định tuyến theo chính sách (<strong>Policy Routing</strong>): ghim ưu tiên Tầng 4 đi <strong>Viettel/VNPT</strong>, Tầng 5 (Tech) đi <strong>FPT</strong>, Tầng 3 (Sale/Acc) đi <strong>CMC</strong>.</li>
-              <li>Giữ nguyên mọi phiên HTTPS, cổng xuất vé đại lý, tổng đài VoIP (CCS), Ngân hàng/Thuế và Server Whitelist — không bao giờ bị văng đăng nhập do nhảy IP.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <p class="eyebrow">ƯU ĐIỂM 03 · GIẢM RỦI RO VẬT LÝ</p>
-            <div class="card-header">
-              <span class="card-dot ink"></span>
-              <h3>Giảm 50% trạm nối tiếp &amp; Sẵn đồ Backup</h3>
-            </div>
-            <ul>
-              <li>Trần ngoài WC T4 từ 4 cục Switch chật nóng nay chỉ còn <strong>duy nhất 1 con SW 4</strong> cấp đồng bộ cho cả UniFi &amp; LAN T4.</li>
-              <li>Các tuyến T5, T3, T1+8 đi thẳng từ <code>CCR2004</code> xuống hầm (từ 4 trạm Switch nối tiếp rút xuống còn 2 trạm).</li>
-              <li><strong>4 Switch thu hồi + 1 DrayTek 300B cũ</strong> trở thành kho dự phòng thay nóng trong 2 phút.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <p class="eyebrow">ƯU ĐIỂM 04 · CHỐNG SẬP DÂY CHUYỀN</p>
-            <div class="card-header">
-              <span class="card-dot coral"></span>
-              <h3>Cô lập sự cố cắm nhầm dây (Loop Protect)</h3>
-            </div>
-            <ul>
-              <li>Mỗi nhánh tầng đi vào 1 cổng riêng (<code>ETH5..ETH8</code>) trên <code>CCR2004</code>.</li>
-              <li>Khi nhân viên ở 1 tầng cắm nhầm 2 đầu dây mạng vào ổ tường gây Loop trên Switch thường, <code>CCR2004</code> chỉ tự khóa tạm thời cổng tầng đó — <strong>các tầng còn lại vẫn làm việc bình thường 100%</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <p class="eyebrow">ƯU ĐIỂM 05 · ĐỒNG BỘ TRẢI NGHIỆM</p>
-            <div class="card-header">
-              <span class="card-dot link"></span>
-              <h3>Thông tài nguyên nội bộ &amp; WiFi Roaming 0đ</h3>
-            </div>
-            <ul>
-              <li>Các tầng 3, 4, 5 có thể in ấn qua máy in mạng chung và truy cập NAS/Server nội bộ tốc độ Gigabit theo phân quyền.</li>
-              <li>Quản lý toàn bộ cục phát <strong>UniFi</strong> qua <strong>UniFi Controller (miễn phí)</strong>, phát đồng nhất <strong>1 tên WiFi Roaming</strong> cho khối văn phòng.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <p class="eyebrow">ƯU ĐIỂM 06 · ĐẦU TƯ DÀI HẠN 5–7 NĂM</p>
-            <div class="card-header">
-              <span class="card-dot ink"></span>
-              <h3>Dư địa mở rộng lớn, tự hoàn vốn từ tiền cước</h3>
-            </div>
-            <ul>
-              <li>Tiết kiệm <strong>6,24 triệu/năm</strong> tiền cước FPT T1+8 + tiết kiệm <strong>3,1 triệu</strong> vật tư quang dư thừa.</li>
-              <li><code>CCR2004-16G-2S+</code> chịu tải tới ~1.000 thiết bị và vẫn <strong>còn trống 8 cổng Gigabit + 2 cổng quang 10G SFP+</strong> để mở rộng thêm Server, Camera hoặc thuê thêm tầng mới.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Dedicated Security Callout Section: Protecting Internal Web App from T1 & T8 Guests -->
-        <div class="security-section">
-          <p class="eyebrow coral-text" style="font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:0.35rem;">GIẢI PHÁP BẢO MẬT TRỌNG TÂM · XỬ LÝ LO NGẠI WHITELIST IP TĨNH</p>
-          <h3 style="font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.3rem;">Làm sao chặn tuyệt đối Khách họp (Tầng 1 &amp; Tầng 8) truy cập Web nội bộ khi Tech đang Allow cả 3 IP tĩnh?</h3>
-          <p style="font-size:0.82rem;color:var(--color-muted);line-height:1.55;">Khi ngắt đường FPT 520k riêng, Khách ở Tầng 1 &amp; 8 sẽ đi ra Internet qua chung 3 đường WAN IP tĩnh. Để Khách không lợi dụng được IP tĩnh đã Whitelist trên Server Web nội bộ, đội Tech triển khai ngay trên <code>MikroTik CCR2004</code> (chi phí 0 đồng):</p>
-
-          <div class="security-grid">
-            <div class="security-item">
-              <h4>1. Nếu Web nội bộ chạy IP riêng (VPS / AWS / Server)</h4>
-              <p>Tạo 1 luật Firewall ở đầu bảng trên <code>CCR2004</code>: <strong>Chặn (DROP) mọi kết nối từ cổng <code>ETH8</code> (T1 + T8) đi tới danh sách IP của Web nội bộ</strong>.<br>• Khách đi trực tiếp hoặc đổi DNS <code>8.8.8.8</code> → Bị <strong>MikroTik cắt ngay từ trong nhà</strong>.<br>• Khách bật VPN / 4G để vòng qua MikroTik → Mất IP tĩnh công ty nên bị <strong>Firewall Whitelist trên Server của Tech chặn đứng</strong>!</p>
-            </div>
-
-            <div class="security-item">
-              <h4>2. Nếu Web nội bộ bọc sau Cloudflare (Đám mây cam)</h4>
-              <p>Cấu hình tách luồng IP ngay trên <code>CCR2004</code>:<br>• Ép toàn bộ truy cập từ cổng <code>ETH8</code> (Khách T1 + T8) chỉ đi ra ngoài bằng <strong>1 IP cố định</strong> (ví dụ đi qua đường CMC).<br>• Ép truy cập tới Web nội bộ từ T3, T4, T5 luôn đi qua <strong>2 IP tĩnh còn lại (Viettel/VNPT &amp; FPT)</strong>, và Tech trên Cloudflare <strong>chỉ Allow đúng 2 IP tĩnh này</strong>.</p>
-            </div>
-
-            <div class="security-item">
-              <h4>3. Hỗ trợ Nhân viên ngồi họp ở Tầng 1 vào Web nội bộ</h4>
-              <p>• <strong>Phương án 0 đồng (Khuyên dùng):</strong> Bật sẵn <strong>WireGuard VPN</strong> bản quyền miễn phí trên <code>CCR2004</code>. Nhân viên mang laptop xuống Phòng họp T1 (hoặc làm việc tại nhà) bấm 1 chạm (0,5s) để xác thực vào vùng Nội bộ.<br>• <strong>Hoặc tách theo tên WiFi (~1,5 triệu):</strong> Thay <code>SW 1B</code> &amp; <strong>SW Tầng 1</strong> bằng 2 Switch 8 cổng có VLAN để phát riêng <em>WiFi Nhân viên</em> và <em>WiFi Khách</em> tại Tầng 1.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Side-by-side Tables: Before/After Comparison + Optimized Quote -->
-        <div class="tables-grid">
-          <div class="table-card">
-            <p class="eyebrow" style="font-size:0.64rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-soft);margin-bottom:0.3rem;">ĐỐI CHIẾU TỔNG THỂ</p>
-            <h3 style="font-size:0.92rem;font-weight:600;margin-bottom:0.5rem;">So sánh Trước &amp; Sau quy hoạch</h3>
+          <div class="exec-card">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Tiêu chí vận hành</th>
-                  <th>Hệ thống cũ (4× DrayTek 300B)</th>
-                  <th>Hệ thống mới (MikroTik CCR2004)</th>
+                  <th style="width:42px;">STT</th>
+                  <th>Hạng mục thiết bị / thi công</th>
+                  <th>Mục đích sử dụng &amp; Lưu ý kỹ thuật</th>
+                  <th style="width:110px;">Trạng thái</th>
+                  <th style="text-align:right;width:130px;">Thành tiền (đ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num" style="text-align:left;">01</td>
+                  <td><strong>Router cân bằng tải MikroTik CCR2004-16G-2S+</strong></td>
+                  <td>Core trung tâm 16 cổng Gigabit + 2 cổng 10G SFP+, chịu tải ~1.000 thiết bị (công ty hiện ~200 nhân sự / 550 thiết bị), nguồn đôi Dual PSU.</td>
+                  <td><span class="badge-keep">CHỜ DUYỆT</span></td>
+                  <td class="num">12.500.000</td>
+                </tr>
+                <tr>
+                  <td class="num" style="text-align:left;">02</td>
+                  <td><strong>Nhân công kéo lại trục, đấu tủ, cấu hình hệ thống &amp; Gói vật tư phụ thi công</strong></td>
+                  <td>Thi công kéo trục mới Star Topology, bấm đầu gọn tủ Rack T4, cấu hình Load Balancing, Failover 3 đường, Policy Routing IP tĩnh, Firewall chặn Khách vào Web nội bộ; bao gồm hạt mạng Cat6 chống nhiễu, Patch Cord tủ Rack, gen/nẹp, nhãn đánh dấu cổng <code>ETH1..ETH10</code>.</td>
+                  <td><span class="badge-keep">CHỜ DUYỆT</span></td>
+                  <td class="num">4.000.000</td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="text-align:right;font-weight:500;color:var(--color-ink);">Tạm tính trước thuế VAT</td>
+                  <td class="num" style="font-weight:600;">16.500.000</td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="text-align:right;color:var(--color-muted);">Thuế GTGT (VAT 10%)</td>
+                  <td class="num">1.650.000</td>
+                </tr>
+                <tr style="background:rgba(191,69,32,0.06);">
+                  <td colspan="4">
+                    <strong style="color:var(--color-ink);font-size:0.86rem;">TỔNG NGÂN SÁCH CHỐT ĐỀ XUẤT PHÊ DUYỆT (ĐÃ GỒM 10% VAT)</strong><br>
+                    <span style="font-size:0.74rem;color:var(--color-muted);">Tận dụng toàn bộ Switch các tầng &amp; dàn WiFi UniFi hiện có · Không mua thêm Switch quản lý đắt tiền.</span>
+                  </td>
+                  <td class="num-save" style="font-size:1.05rem;">18.150.000 đ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             MỤC 02 (NỔI BẬT): SO SÁNH GIÁ CƯỚC CŨ vs MỚI & LỢI ÍCH ĐẠT ĐƯỢC
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="section-block">
+          <div class="section-kicker">
+            <div>
+              <p class="eyebrow" style="color:var(--color-link);">MỤC 02 · HIỆU QUẢ TÀI CHÍNH &amp; VẬN HÀNH</p>
+              <h3>So sánh Giá cước Cũ vs Mới &amp; Lợi ích đạt được sau quy hoạch</h3>
+            </div>
+            <span class="badge-save">LƯU Ý: XÁC NHẬN GIỮ IP TĨNH T5 TRƯỚC KHI ĐỔI GÓI FPT</span>
+          </div>
+
+          <div class="compare-card">
+            <!-- 3 Highlight Comparison Pills -->
+            <div class="savings-strip">
+              <div class="savings-pill">
+                <p class="sp-label">CHI PHÍ CƯỚC CŨ (4 ĐƯỜNG)</p>
+                <p class="sp-val">3.421.501 đ/tháng</p>
+                <p class="sp-sub">Tương đương <strong>41.058.012 đ/năm</strong> · 820 Mbps chia cắt riêng lẻ, đứt tầng nào nghỉ tầng đó.</p>
+              </div>
+              <div class="savings-pill blue">
+                <p class="sp-label">CHI PHÍ CƯỚC MỚI (3 ĐƯỜNG)</p>
+                <p class="sp-val">2.236.400 đ/tháng</p>
+                <p class="sp-sub">Tương đương <strong>26.836.800 đ/năm</strong> · <strong>950 Mbps gộp chung</strong> (17 Mbps QT cam kết), 100% Failover.</p>
+              </div>
+              <div class="savings-pill highlight">
+                <p class="sp-label">LỢI ÍCH TIẾT KIỆM TRỰC TIẾP</p>
+                <p class="sp-val">-1.185.101 đ/tháng</p>
+                <p class="sp-sub">Giảm <strong>34,6%</strong> · Tiết kiệm <strong>14.221.212 đ/năm</strong> · Tốc độ T4 tăng <strong>2,5×</strong>, T3 tăng <strong>1,75×</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Detailed Old vs New ISP Package Table -->
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tầng / Khối nghiệp vụ</th>
+                  <th>Gói CŨ đang dùng (4 đường)</th>
+                  <th>Gói MỚI đề xuất (3 đường)</th>
+                  <th>Nâng cấp tốc độ &amp; Lưu ý</th>
+                  <th style="text-align:right;">Tiết kiệm / tháng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tầng 5</strong><br><span style="font-size:0.74rem;">Tech · IP Tĩnh</span></td>
+                  <td><strong>FPT Super250</strong><br>250 Mbps / 10.8–12.6M QT · <code>880.000 đ</code></td>
+                  <td><strong>FPT Super300 Biz Plus</strong><br><strong>300 Mbps / 6M QT</strong> · IP Tĩnh · <code>750.000 đ</code><br><span class="badge-cut" style="margin-top:0.25rem;">LƯU Ý: CÓ THỂ MẤT IP TĨNH NẾU ĐỔI GÓI</span></td>
+                  <td><strong>+50 Mbps</strong> trong nước<br><span style="font-size:0.74rem;color:var(--color-accent);">Cần làm việc với FPT giữ nguyên IP tĩnh cũ (nếu không giữ được thì giữ gói 880k, vẫn tiết kiệm 1.055.101đ/tháng).</span></td>
+                  <td class="num-save">-130.000 đ</td>
+                </tr>
+                <tr>
+                  <td><strong>Tầng 4</strong><br><span style="font-size:0.74rem;">HBU, CCS, Ticketing · IP Tĩnh</span></td>
+                  <td><strong>VNPT FiberEco4 (cũ)</strong><br>120 Mbps / 2M QT · <code>880.000 đ</code></td>
+                  <td><strong>VNPT FiberEco4 (mới)</strong><br><strong>300 Mbps / 6M QT</strong> · IP Tĩnh · <code>686.400 đ</code></td>
+                  <td><strong>×2,5</strong> trong nước<br><strong>×3,0</strong> quốc tế</td>
+                  <td class="num-save">-193.600 đ</td>
+                </tr>
+                <tr>
+                  <td><strong>Tầng 3</strong><br><span style="font-size:0.74rem;">Sale, AM, MICE, Acc · IP Tĩnh</span></td>
+                  <td><strong>CMC Giga Business Plus+ (cũ)</strong><br>200 Mbps / 1.5M QT · <code>1.100.000 đ</code></td>
+                  <td><strong>CMC Giga Business Plus+ (mới)</strong><br><strong>350 Mbps / 5M QT</strong> · IP Tĩnh · <code>800.000 đ</code></td>
+                  <td><strong>×1,75</strong> trong nước<br><strong>×3,3</strong> quốc tế</td>
+                  <td class="num-save">-300.000 đ</td>
+                </tr>
+                <tr>
+                  <td><strong>Tầng 1 + 8</strong><br><span style="font-size:0.74rem;">Khách, Lễ tân, Phòng họp</span></td>
+                  <td><strong>FPT Super250 (IP Động)</strong><br>250 Mbps / 10.8–12.6M QT · <code>561.501 đ</code></td>
+                  <td><span class="badge-cut">NGẮT BỎ ĐƯỜNG TRÙNG</span><br>Cấp qua <code>ETH8, ETH9</code> (Firewall cô lập) · <code>0 đ</code></td>
+                  <td>Dùng chung hạ tầng <strong>950M</strong><br><span style="font-size:0.74rem;">(Bỏ trùng nhà mạng FPT)</span></td>
+                  <td class="num-save">-561.501 đ</td>
+                </tr>
+                <tr style="background:var(--color-paper);">
+                  <td><strong>TỔNG CỘNG</strong><br><span style="font-size:0.74rem;">(4 đường → 3 đường)</span></td>
+                  <td><strong>820 Mbps</strong> chia cắt<br><strong style="color:var(--color-ink);">3.421.501 đ/tháng</strong> (41,06 tr/năm)</td>
+                  <td><strong style="color:var(--color-link);">950 Mbps gộp chung</strong> (17M QT)<br><strong style="color:var(--color-link);">2.236.400 đ/tháng</strong> (26,84 tr/năm)</td>
+                  <td><strong>+130 Mbps</strong> &amp; gộp thông<br><span style="font-size:0.74rem;">(3 nhà mạng độc lập)</span></td>
+                  <td class="num-save" style="font-size:0.92rem;">-1.185.101 đ/th<br><span style="font-size:0.73rem;font-family:var(--font-sans);font-weight:600;">(-14,22 tr/năm)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Operational Benefits Comparison Table -->
+          <div class="table-card" style="margin-top:1rem;">
+            <p class="eyebrow" style="font-size:0.64rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-soft);margin-bottom:0.3rem;">LỢI ÍCH VẬN HÀNH ĐẠT ĐƯỢC SAU QUY HOẠCH</p>
+            <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;">Đối chiếu Trước &amp; Sau khi chuyển sang MikroTik CCR2004 + Star Topology</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:22%;">Tiêu chí vận hành</th>
+                  <th style="width:36%;">Hiện trạng cũ (4× DrayTek 300B)</th>
+                  <th style="width:42%;">Sau quy hoạch mới (MikroTik CCR2004)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Khi đứt 1 cáp nhà mạng</strong></td>
-                  <td>Mất mạng hoàn toàn cả tầng đó</td>
-                  <td><strong>Tự động Failover chéo</strong>, 0s gián đoạn</td>
+                  <td>Mất mạng hoàn toàn cả tầng đó, không thể mượn mạng tầng khác.</td>
+                  <td><strong>Tự động Failover chéo</strong> sang 2 nhà mạng còn lại trong 0 giây, không gián đoạn công việc.</td>
                 </tr>
                 <tr>
-                  <td><strong>Đường truyền &amp; Cước</strong></td>
-                  <td>4 đường (trùng 2 đường FPT)</td>
-                  <td><strong>3 nhà mạng độc lập</strong> · Giảm 6,24 tr/năm</td>
+                  <td><strong>Tốc độ &amp; Gói cước</strong></td>
+                  <td>4 đường trùng FPT · <code>3.421.501 đ/th</code> · T4 chỉ 120M, T3 chỉ 200M.</td>
+                  <td><strong>3 nhà mạng độc lập</strong> · <code>2.236.400 đ/th</code> (<strong>giảm 14,22 tr/năm</strong>) · T4 tăng 2,5× (300M), T3 tăng 1,75× (350M).</td>
                 </tr>
                 <tr>
-                  <td><strong>Switch trên trần WC T4</strong></td>
-                  <td>Nhét 4 cục (<code>SW 4, 5A, 3A, 1A</code>)</td>
-                  <td>Chỉ giữ <strong>1 cục SW 4</strong> (đồng bộ T4)</td>
+                  <td><strong>Cấu trúc dây &amp; Switch trung gian</strong></td>
+                  <td>Đi vòng 4 tầng Switch nối tiếp qua <strong>trần WC T4 (4 SW)</strong> &amp; <strong>Tầng hầm (3 SW)</strong> — điểm lỗi dày đặc.</td>
+                  <td><strong>Star Topology kéo thẳng</strong> từ <code>CCR2004</code> tới từng Switch tầng (<code>ETH5..ETH9</code>). Bỏ hoàn toàn cụm Tầng hầm &amp; 3 SW trần WC.</td>
                 </tr>
                 <tr>
-                  <td><strong>Sự cố cắm Loop dây</strong></td>
-                  <td>Treo nhánh rộng, khó tìm điểm lỗi</td>
-                  <td>Tự khóa riêng cổng lỗi (<code>Loop Protect</code>)</td>
+                  <td><strong>Sự cố cắm nhầm dây (Loop)</strong></td>
+                  <td>Treo mạng dây chuyền diện rộng, IT mất hàng giờ dò tìm dây lỗi.</td>
+                  <td><code>CCR2004</code> kích hoạt <code>Loop Protect</code> tự ngắt riêng cổng tầng có lỗi — <strong>các tầng khác vẫn chạy 100%</strong>.</td>
                 </tr>
                 <tr>
                   <td><strong>Bảo mật Web nội bộ</strong></td>
-                  <td>Phải nuôi gói FPT 520k riêng cho T1+8</td>
-                  <td>Khóa kẹp 2 lớp Firewall + tách vùng 0đ</td>
+                  <td>Phải nuôi gói FPT 561,5k/tháng riêng chỉ để cách ly Khách T1+8.</td>
+                  <td>Bỏ gói riêng, <strong>khóa kẹp 2 lớp Firewall</strong> trên <code>CCR2004</code> (cô lập cổng <code>ETH8, ETH9</code>) — chi phí 0đ.</td>
                 </tr>
                 <tr>
                   <td><strong>WiFi &amp; Thiết bị dự phòng</strong></td>
-                  <td>4 mạng WiFi chia cắt, không sẵn đồ thay</td>
-                  <td><strong>1 SSID Roaming</strong> + Sẵn 4 SW &amp; 1 Router Backup</td>
+                  <td>4 mạng WiFi chia cắt, hỏng thiết bị phải chờ mua mới.</td>
+                  <td><strong>1 SSID UniFi Roaming</strong> toàn văn phòng + <strong>Thu hồi toàn bộ SW trung gian &amp; 1 DrayTek 300B</strong> làm kho Backup thay nóng 0đ.</td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </div>
 
-          <div class="table-card">
-            <p class="eyebrow" style="font-size:0.64rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-soft);margin-bottom:0.3rem;">RÀ SOÁT BẢNG BÁO GIÁ</p>
-            <h3 style="font-size:0.92rem;font-weight:600;margin-bottom:0.5rem;">Danh mục đầu tư tối ưu cần duyệt</h3>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Hạng mục</th>
-                  <th>Trạng thái</th>
-                  <th style="text-align:right;">Thành tiền</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>MikroTik CCR2004-16G-2S+</strong></td>
-                  <td><span class="badge-keep">DUYỆT MUA</span></td>
-                  <td class="num">13.000.000</td>
-                </tr>
-                <tr>
-                  <td><strong>1 thùng cáp Cat6 đồng nguyên chất</strong><br><span style="font-size:0.74rem;">(Yêu cầu ghi rõ CommScope / LS / Alantek)</span></td>
-                  <td><span class="badge-keep">DUYỆT MUA</span></td>
-                  <td class="num">2.950.000</td>
-                </tr>
-                <tr>
-                  <td><strong>Nhân công kéo lại trục, đấu tủ &amp; cấu hình</strong></td>
-                  <td><span class="badge-keep">DUYỆT MUA</span></td>
-                  <td class="num">4.000.000</td>
-                </tr>
-                <tr>
-                  <td><strong>Gói vật tư phụ</strong> (hạt Cat6 xịn, gen, nhãn)</td>
-                  <td><span class="badge-keep">DUYỆT MUA</span></td>
-                  <td class="num">1.000.000</td>
-                </tr>
-                <tr>
-                  <td class="strike">Module SFP+ AOC 3m (1,3tr) + Dây nhảy quang (720k) + Hàn quang (800k)</td>
-                  <td><span class="badge-cut">CẮT BỎ</span></td>
-                  <td class="num strike">2.820.000</td>
-                </tr>
-                <tr style="background:var(--color-paper);">
-                  <td colspan="2"><strong>Tổng sau tối ưu (Đã gồm 10% VAT)</strong><br><span style="font-size:0.73rem;">(So với bản tinh giảm cũ: 26.147.000đ)</span></td>
-                  <td class="num" style="font-size:0.9rem;font-weight:600;color:var(--color-accent);">23.045.000</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- ═══════════════════════════════════════════════════════════════
+             MỤC 03: CHI TIẾT 6 ƯU ĐIỂM KỸ THUẬT & BẢO MẬT WEB NỘI BỘ
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="section-block">
+          <div class="section-kicker">
+            <div>
+              <p class="eyebrow">MỤC 03 · CHI TIẾT KỸ THUẬT &amp; AN TOÀN THÔNG TIN</p>
+              <h3>6 Ưu điểm cốt lõi &amp; Giải pháp Bảo mật Web nội bộ</h3>
+            </div>
+          </div>
+
+          <!-- 6 Core Advantages (2x3 Grid) -->
+          <div class="cards-2x3" style="margin-top:0;">
+            <div class="card">
+              <p class="eyebrow coral-text">ƯU ĐIỂM 01 · CHẤM DỨT RỚT MẠNG CỤC BỘ</p>
+              <div class="card-header">
+                <span class="card-dot coral"></span>
+                <h3>Dự phòng chéo 3 nhà mạng độc lập</h3>
+              </div>
+              <ul>
+                <li>Gộp 3 hạ tầng độc lập (<strong>VNPT + FPT + CMC</strong>) trên <code>CCR2004</code> (nguồn điện đôi dự phòng Dual PSU).</li>
+                <li>Loại bỏ cảnh "mạng tầng nào đứt tầng đó nghỉ, tầng khác thừa mạng không san sẻ được".</li>
+                <li>Tổng băng thông gộp đạt <strong>950 Mbps</strong> (17 Mbps QT cam kết), đáp ứng mượt ~200 nhân sự / 550 thiết bị.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <p class="eyebrow">ƯU ĐIỂM 02 · TƯƠNG THÍCH NGHIỆP VỤ</p>
+              <div class="card-header">
+                <span class="card-dot link"></span>
+                <h3>Giữ chuẩn 3 IP tĩnh (Vé, Tổng đài, Server)</h3>
+              </div>
+              <ul>
+                <li>Định tuyến theo chính sách (<strong>Policy Routing</strong>): ghim Tầng 4 đi <strong>VNPT</strong>, Tầng 5 (Tech) đi <strong>FPT</strong>, Tầng 3 (Sale/Acc) đi <strong>CMC</strong>.</li>
+                <li>VNPT &amp; CMC giữ nguyên IP tĩnh khi điều chỉnh gói. <strong>Riêng đường FPT T5</strong>: cần xác nhận giữ IP tĩnh cũ trước khi hạ từ 880k xuống 750k (tránh rớt Whitelist Server Tech, hoặc giữ nguyên 880k).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <p class="eyebrow">ƯU ĐIỂM 03 · KIẾN TRÚC STAR TOPOLOGY</p>
+              <div class="card-header">
+                <span class="card-dot ink"></span>
+                <h3>Bỏ hẳn cụm Tầng hầm &amp; 3 SW trần WC</h3>
+              </div>
+              <ul>
+                <li>Kéo dây trực tiếp từ <code>CCR2004</code> tới từng Switch tầng (<code>ETH5..ETH9</code>), giảm từ 4 trạm Switch nối tiếp xuống còn <strong>đúng 1 trạm Switch tầng</strong>.</li>
+                <li>Trần ngoài WC T4 từ 4 cục Switch chật nóng nay chỉ còn <strong>duy nhất 1 cục SW 4</strong> cấp đồng bộ cho cả UniFi &amp; LAN T4.</li>
+                <li>Thu hồi toàn bộ Switch trung gian dư thừa + <strong>1 DrayTek 300B</strong> làm kho Backup thay nóng trong 2 phút.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <p class="eyebrow">ƯU ĐIỂM 04 · CHỐNG SẬP DÂY CHUYỀN</p>
+              <div class="card-header">
+                <span class="card-dot coral"></span>
+                <h3>Cô lập sự cố cắm nhầm dây (Loop Protect)</h3>
+              </div>
+              <ul>
+                <li>Mỗi nhánh tầng đi vào 1 cổng độc lập (<code>ETH5..ETH9</code>) trên <code>CCR2004</code>.</li>
+                <li>Khi nhân viên ở 1 tầng cắm nhầm 2 đầu dây mạng vào ổ tường gây Loop trên Switch thường, <code>CCR2004</code> tự khóa tạm thời đúng cổng tầng đó — <strong>các tầng còn lại vẫn làm việc bình thường 100%</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <p class="eyebrow">ƯU ĐIỂM 05 · ĐỒNG BỘ TRẢI NGHIỆM</p>
+              <div class="card-header">
+                <span class="card-dot link"></span>
+                <h3>Thông tài nguyên nội bộ &amp; WiFi Roaming 0đ</h3>
+              </div>
+              <ul>
+                <li>Các tầng 3, 4, 5 dùng chung máy in mạng và truy cập NAS/Server nội bộ tốc độ Gigabit theo phân quyền rõ ràng.</li>
+                <li>Quản lý tập trung dàn <strong>UniFi</strong> qua <strong>UniFi Controller (miễn phí)</strong> tại cổng <code>ETH10</code>, phát đồng nhất <strong>1 tên WiFi Roaming</strong> cho toàn khối văn phòng.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <p class="eyebrow">ƯU ĐIỂM 06 · ĐẦU TƯ DÀI HẠN 5–7 NĂM</p>
+              <div class="card-header">
+                <span class="card-dot ink"></span>
+                <h3>Dư địa mở rộng lớn, tự hoàn vốn ~15 tháng</h3>
+              </div>
+              <ul>
+                <li>Tiết kiệm <strong>14,22 triệu/năm</strong> tiền cước Internet — tự thu hồi toàn bộ vốn đầu tư (<strong>18,15 triệu gồm VAT</strong>) sau <strong>~15,3 tháng</strong>.</li>
+                <li><code>CCR2004-16G-2S+</code> chịu tải tới ~1.000 thiết bị và vẫn <strong>còn trống 7 cổng Gigabit + 2 cổng quang 10G SFP+</strong> sẵn sàng mở rộng thêm Server, Camera hoặc thuê thêm tầng mới.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Dedicated Security Callout Section: Protecting Internal Web App from T1 & T8 Guests -->
+          <div class="security-section">
+            <p class="eyebrow coral-text" style="font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:0.35rem;">GIẢI PHÁP BẢO MẬT TRỌNG TÂM · XỬ LÝ LO NGẠI WHITELIST IP TĨNH</p>
+            <h3 style="font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.3rem;">Làm sao chặn tuyệt đối Khách họp (Tầng 1 &amp; Tầng 8) truy cập Web nội bộ khi Tech đang Allow cả 3 IP tĩnh?</h3>
+            <p style="font-size:0.82rem;color:var(--color-muted);line-height:1.55;">Khi ngắt đường FPT 561,5k riêng, Khách ở Tầng 1 (<code>ETH8</code>) &amp; Tầng 8 (<code>ETH9</code>) sẽ đi ra Internet qua hệ thống 3 đường WAN IP tĩnh. Để Khách không lợi dụng được IP tĩnh đã Whitelist trên Server Web nội bộ, đội Tech triển khai khóa kẹp 2 lớp ngay trên <code>MikroTik CCR2004</code> (chi phí 0 đồng):</p>
+
+            <div class="security-grid">
+              <div class="security-item">
+                <h4>1. Nếu Web nội bộ chạy IP riêng (VPS / AWS / Server)</h4>
+                <p>Tạo 1 luật Firewall ở đầu bảng trên <code>CCR2004</code>: <strong>Chặn (DROP) mọi kết nối từ cổng <code>ETH8</code> (T1) &amp; <code>ETH9</code> (T8) đi tới danh sách IP của Web nội bộ</strong>.<br>• Khách đi trực tiếp hoặc đổi DNS <code>8.8.8.8</code> → Bị <strong>MikroTik cắt ngay từ trong nhà</strong>.<br>• Khách bật VPN / 4G để vòng qua MikroTik → Mất IP tĩnh công ty nên bị <strong>Firewall Whitelist trên Server của Tech chặn đứng</strong>!</p>
+              </div>
+
+              <div class="security-item">
+                <h4>2. Nếu Web nội bộ bọc sau Cloudflare (Đám mây cam)</h4>
+                <p>Cấu hình tách luồng IP ngay trên <code>CCR2004</code>:<br>• Ép toàn bộ truy cập từ cổng <code>ETH8, ETH9</code> (Khách T1 &amp; T8) chỉ đi ra ngoài bằng <strong>1 IP cố định</strong> (ví dụ đi qua đường CMC).<br>• Ép truy cập tới Web nội bộ từ T3, T4, T5 luôn đi qua <strong>2 IP tĩnh còn lại (VNPT &amp; FPT)</strong>, và Tech trên Cloudflare <strong>chỉ Allow đúng 2 IP tĩnh này</strong>.</p>
+              </div>
+
+              <div class="security-item">
+                <h4>3. Hỗ trợ Nhân viên ngồi họp ở Tầng 1 vào Web nội bộ</h4>
+                <p>• <strong>Phương án 0 đồng (Khuyên dùng):</strong> Bật sẵn <strong>WireGuard VPN</strong> bản quyền miễn phí trên <code>CCR2004</code>. Nhân viên mang laptop xuống Phòng họp T1 (hoặc làm việc tại nhà) bấm 1 chạm (0,5s) để xác thực vào vùng Nội bộ.<br>• <strong>Hoặc tách theo tên WiFi (~1 triệu):</strong> Thay <strong>SW Tầng 1</strong> bằng 1 Switch 8 cổng có VLAN để phát riêng <em>WiFi Nhân viên</em> và <em>WiFi Khách</em> ngay tại Phòng họp T1.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
